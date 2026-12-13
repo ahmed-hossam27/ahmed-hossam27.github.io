@@ -118,18 +118,16 @@ const sectionIds = [
   "skills-section",
   "portfolio",
   "experience",
-  "testimonials",
-  "statistics-section",
+  "services",
   "contact",
 ];
 const sectionNavMap = {
   "hero-section": "hero-section",
   about: "about",
-  "skills-section": "about",
+  "skills-section": "skills-section",
   portfolio: "portfolio",
   experience: "experience",
-  testimonials: "testimonials",
-  "statistics-section": "testimonials",
+  services: "services",
   contact: "contact",
 };
 
@@ -153,148 +151,6 @@ function updateActiveNav() {
 
 window.addEventListener("scroll", updateActiveNav, { passive: true });
 updateActiveNav();
-
-// =============================================
-// PORTFOLIO FILTER (TABS) — Pure JS, No Bootstrap Tabs
-// =============================================
-document.getElementById("portfolio-filters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".filter-btn");
-  if (!btn) return;
-  document
-    .querySelectorAll(".filter-btn")
-    .forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-
-  const filter = btn.dataset.filter;
-  document.querySelectorAll(".portfolio-item").forEach((item) => {
-    item.style.display =
-      filter === "all" || item.dataset.category === filter ? "" : "none";
-  });
-});
-
-// =============================================
-// TESTIMONIALS CAROUSEL — Pure JS (Manual only, no auto-play)
-// =============================================
-const testimonials = [
-  {
-    name: "أحمد السعيد",
-    role: "مدير شركة التقنية الحديثة",
-    img: "photo/avatar-1-DvihTPKl.jpg",
-    border: "var(--accent)",
-    text: '"شغل أحمد معانا كان حاجة تانية خالص. قدم حلول مبتكرة لكل المشاكل اللي واجهتنا. الموقع اللي عمله عدى كل توقعاتنا في التصميم والأداء."',
-  },
-  {
-    name: "سيف أسامة",
-    role: "ميديا باير",
-    img: "photo/avatar-2-CwUcGkzI.jpg",
-    border: "var(--primary)",
-    text: '"المتجر بتاعنا بقى محترف ومريح جداً في الاستخدام. مبيعاتنا زادت 60% في أول شهر. شكراً يا أحمد على المجهود الجبار!"',
-  },
-  {
-    name: "خالد صلاح",
-    role: "مدير تطوير الأعمال",
-    img: "photo/avatar-3-MKRsHcFc.jpg",
-    border: "var(--secondary)",
-    text: '"شغل محترفين بجد ومواعيد مظبوطة. التطبيق اللي عمله لنا شغال زي الفل على كل الأجهزة. بننصح بيه جداً لأي مشروع."',
-  },
-  {
-    name: "أحمد الرفاعي",
-    role: "جرافيك ديزاينر",
-    img: "photo/avatar-4-EAD2OaMD.avif",
-    border: "var(--accent)",
-    text: '"تجربة ممتازة من الأول للآخر. أحمد سمع طلباتنا كويس وقدم أفكار برة الصندوق. الموقع الجديد عجب العملاء جداً."',
-  },
-  {
-    name: "عمر عادل",
-    role: "مؤسس شركة ناشئة",
-    img: "photo/avatar-5-CDQD_dyw.jpg",
-    border: "var(--primary)",
-    text: '"أحمد ساعدنا نحول الفكرة لواقع. الـ MVP اللي عمله كان ممتاز عشان نجذب مستثمرين. شطارة تقنية وإبداع ملوش حل."',
-  },
-  {
-    name: "كريم ياسر",
-    role: "دكتور صيدلي",
-    img: "photo/avatar-6-CMLrVfwj.avif",
-    border: "var(--secondary)",
-    text: '"الشغل مع أحمد كان مريح ومنظم جداً. دايماً بيبعت تحديثات وبيرد بسرعة على أي تعديل. النتيجة النهائية أحسن من اللي كنا متخيلينه."',
-  },
-];
-
-let carouselIndex = 0;
-
-function perPage() {
-  return window.innerWidth >= 992 ? 3 : window.innerWidth >= 576 ? 2 : 1;
-}
-
-function buildCarousel() {
-  const pp = perPage();
-  const total = Math.ceil(testimonials.length / pp);
-  const idx = ((carouselIndex % total) + total) % total;
-  const start = idx * pp;
-  const slice = testimonials.slice(start, start + pp);
-
-  // Build cards row
-  const viewport = document.getElementById("testimonials-viewport");
-  const row = document.createElement("div");
-  row.className = "row g-4";
-
-  slice.forEach((t) => {
-    const col = document.createElement("div");
-    col.className = `col-12 col-sm-6 col-lg-${12 / pp}`;
-    col.innerHTML = `
-      <div class="testimonial-card" style="border-color:${t.border}33">
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <img src="${t.img}" alt="${t.name}" class="testimonial-avatar"
-               style="border:2px solid ${t.border}"
-               onerror="this.src='';this.style.background='linear-gradient(135deg,var(--primary),var(--secondary))';this.style.display='flex'">
-          <div>
-            <h4 class="fw-bold mb-0" style="font-size:1.1rem">${t.name}</h4>
-            <p class="mb-0 small" style="color:#94a3b8">${t.role}</p>
-          </div>
-        </div>
-        <div class="d-flex gap-1 mb-3">
-          ${'<i class="fa-solid fa-star" style="color:#facc15;font-size:0.9rem"></i>'.repeat(5)}
-        </div>
-        <p style="color:#64748b;line-height:1.8;font-size:1rem;flex-grow:1">${t.text}</p>
-      </div>`;
-    row.appendChild(col);
-  });
-
-  // Fade transition
-  viewport.style.opacity = "0";
-  setTimeout(() => {
-    viewport.innerHTML = "";
-    viewport.appendChild(row);
-    viewport.style.opacity = "1";
-    viewport.style.transition = "opacity 0.4s ease";
-  }, 200);
-
-  // Dots
-  const dotsEl = document.getElementById("carousel-dots");
-  dotsEl.innerHTML = "";
-  for (let i = 0; i < total; i++) {
-    const d = document.createElement("button");
-    d.className = "carousel-dot" + (i === idx ? " active" : "");
-    d.onclick = () => {
-      carouselIndex = i;
-      buildCarousel();
-    };
-    dotsEl.appendChild(d);
-  }
-}
-
-// التحكم اليدوي فقط - بدون Auto-play
-document.getElementById("prev-testimonial").onclick = () => {
-  carouselIndex++;
-  buildCarousel();
-};
-document.getElementById("next-testimonial").onclick = () => {
-  carouselIndex--;
-  buildCarousel();
-};
-
-window.addEventListener("resize", buildCarousel);
-buildCarousel();
 
 // =============================================
 // SETTINGS SIDEBAR
@@ -359,7 +215,6 @@ function setupSelect(triggerId, optionsId) {
   });
 }
 setupSelect("project-type-trigger", "project-type-options");
-setupSelect("budget-trigger", "budget-options");
 
 document.addEventListener("click", () => {
   document
