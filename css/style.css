@@ -907,61 +907,200 @@ html.dark #portfolio {
   border-radius: 10px;
 }
 
-.portfolio-card {
+/* Case-study project cards */
+.case-card {
   background: white;
   border: 1px solid #e2e8f0;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition: all 0.3s;
 }
-html.dark .portfolio-card {
-  background: #1e293b;
+html.dark .case-card {
+  background: rgba(30, 41, 59, 0.45);
   border-color: #334155;
 }
-.portfolio-card:hover {
+.case-card:hover {
   border-color: var(--primary);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
 }
 
-.portfolio-img {
-  height: 280px;
-  overflow: hidden;
+.case-media {
   position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+  flex-shrink: 0;
 }
-.portfolio-img img {
+.case-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.case-shot {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.5s;
-}
-/* Placeholder div same behavior */
-.portfolio-img > div:first-child {
-  transition: transform 0.5s;
-}
-.portfolio-card:hover .portfolio-img img,
-.portfolio-card:hover .portfolio-img > div:first-child {
-  transform: scale(1.1);
-}
-
-.portfolio-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(15, 23, 42, 0.9),
-    rgba(15, 23, 42, 0.5),
-    transparent
-  );
   opacity: 0;
-  transition: opacity 0.3s;
+  transition:
+    opacity 0.35s,
+    transform 0.5s;
 }
-.portfolio-card:hover .portfolio-overlay {
+.case-shot.is-loaded {
   opacity: 1;
 }
-.portfolio-body {
-  padding: 24px;
+.case-card:hover .case-shot {
+  transform: scale(1.04);
+}
+
+.case-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.case-index {
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  letter-spacing: 0.1em;
+}
+html.dark .case-index {
+  color: #475569;
+}
+.case-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 900;
+  margin: 0 0 8px;
+}
+.case-pitch {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+.case-subtitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 22px 0 12px;
+  color: var(--primary);
+}
+.case-features {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.case-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.case-features li i {
+  color: var(--primary);
+  font-size: 0.75rem;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.case-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+@media (min-width: 992px) {
+  .case-card-featured {
+    flex-direction: row;
+  }
+  .case-card-featured .case-media {
+    flex: 1.1;
+    aspect-ratio: auto;
+    min-height: 430px;
+  }
+  .case-card-featured .case-body {
+    flex: 1;
+    padding: 40px;
+    justify-content: center;
+  }
+  .case-card-featured .case-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* GitHub strip */
+.github-strip {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+html.dark .github-strip {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: #334155;
+}
+.github-strip-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  color: #fff;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+html.dark .github-strip-icon {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+.github-strip-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.github-strip-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+#gh-repo-count {
+  font-weight: 900;
+  color: var(--primary);
+}
+
+@media (max-width: 575px) {
+  .github-strip {
+    flex-direction: column;
+    text-align: center;
+  }
+  .github-strip > div {
+    flex-direction: column;
+    text-align: center;
+  }
+  .github-strip .btn-outline-custom {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .port-tag {
@@ -982,27 +1121,6 @@ html.dark .portfolio-card {
 .port-tag-accent {
   background: rgba(var(--accent-rgb), 0.15);
   color: var(--accent);
-}
-
-.port-action-btn {
-  width: 40px;
-  height: 40px;
-  background: #f1f5f9;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #475569;
-  text-decoration: none;
-  transition: all 0.3s;
-}
-html.dark .port-action-btn {
-  background: #334155;
-  color: white;
-}
-.port-action-btn:hover {
-  background: var(--primary);
-  color: white;
 }
 
 .tech-tag {
