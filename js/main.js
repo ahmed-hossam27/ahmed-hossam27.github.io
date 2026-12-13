@@ -1,3 +1,8 @@
+// Optional: paste a Formspree endpoint here (e.g. "https://formspree.io/f/xxxxxxx")
+// to receive form submissions without opening the visitor's email app.
+// Leave empty to use the default mailto / WhatsApp flow.
+const FORM_ENDPOINT = "";
+
 // =============================================
 // THEME COLORS
 // =============================================
@@ -200,17 +205,91 @@ function setupSelect(triggerId, optionsId) {
   const options = document.getElementById(optionsId);
   if (!trigger || !options) return;
 
+  const hidden = trigger.parentElement.querySelector('input[type="hidden"]');
+  const optionEls = [...options.querySelectorAll(".custom-option")];
+  let activeIndex = -1;
+
+  optionEls.forEach((opt) => {
+    opt.tabIndex = -1;
+    opt.setAttribute("aria-selected", "false");
+  });
+
+  const close = (returnFocus) => {
+    options.classList.remove("open");
+    trigger.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+    if (returnFocus) trigger.focus({ preventScroll: true });
+  };
+  const open = () => {
+    options.classList.add("open");
+    trigger.classList.add("open");
+    trigger.setAttribute("aria-expanded", "true");
+  };
+  const focusOption = (index) => {
+    if (!optionEls.length) return;
+    activeIndex = (index + optionEls.length) % optionEls.length;
+    optionEls[activeIndex].focus({ preventScroll: true });
+  };
+  const openWithFocus = () => {
+    open();
+    const selected = optionEls.findIndex(
+      (o) => o.getAttribute("aria-selected") === "true",
+    );
+    focusOption(selected < 0 ? 0 : selected);
+  };
+  const selectOption = (opt) => {
+    trigger.querySelector(".select-text").textContent = opt.dataset.value;
+    trigger.classList.add("selected");
+    if (hidden) hidden.value = opt.dataset.value;
+    optionEls.forEach((o) =>
+      o.setAttribute("aria-selected", o === opt ? "true" : "false"),
+    );
+    close(true);
+    trigger.dispatchEvent(new CustomEvent("change", { bubbles: true }));
+  };
+
   trigger.onclick = (e) => {
     e.stopPropagation();
-    options.classList.toggle("open");
-    trigger.classList.toggle("open");
+    if (options.classList.contains("open")) close(false);
+    else open();
   };
-  options.querySelectorAll(".custom-option").forEach((opt) => {
-    opt.onclick = () => {
-      trigger.querySelector(".select-text").textContent = opt.dataset.value;
-      trigger.classList.add("selected");
-      options.classList.remove("open");
-      trigger.classList.remove("open");
+  trigger.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+      e.preventDefault();
+      openWithFocus();
+    }
+    if (e.key === "Escape") close(false);
+  });
+
+  options.addEventListener("keydown", (e) => {
+    if (!options.classList.contains("open")) return;
+    const index = optionEls.indexOf(document.activeElement);
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      focusOption(index + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      focusOption(index - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      focusOption(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      focusOption(optionEls.length - 1);
+    } else if ((e.key === "Enter" || e.key === " ") && index >= 0) {
+      e.preventDefault();
+      selectOption(optionEls[index]);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      close(true);
+    }
+  });
+
+  optionEls.forEach((opt) => {
+    opt.onclick = (e) => {
+      e.stopPropagation();
+      selectOption(opt);
     };
   });
 }
@@ -222,22 +301,255 @@ document.addEventListener("click", () => {
     .forEach((o) => o.classList.remove("open"));
   document
     .querySelectorAll(".custom-select-trigger")
-    .forEach((t) => t.classList.remove("open"));
+    .forEach((t) => {
+      t.classList.remove("open");
+      t.setAttribute("aria-expanded", "false");
+    });
 });
 
 // =============================================
 // CONTACT FORM
+// mailto + WhatsApp by default, optional Formspree via FORM_ENDPOINT.
 // =============================================
-document.getElementById("contact-form").onsubmit = (e) => {
-  e.preventDefault();
-  const btn = e.target.querySelector(".btn-submit");
-  btn.innerHTML = '<i class="fa-solid fa-check me-2"></i> تم الإرسال بنجاح!';
-  btn.style.background = "linear-gradient(to right,#10b981,#34d399)";
-  setTimeout(() => {
-    btn.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i> ابعت الرسالة';
-    btn.style.background = "";
-  }, 3000);
-};
+const CONTACT_EMAIL = "medoo2012276@gmail.com";
+const CONTACT_WHATSAPP = "201204116650";
+
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  const fields = {
+    name: document.getElementById("contact-name"),
+    email: document.getElementById("contact-email"),
+    phone: document.getElementById("contact-phone"),
+    message: document.getElementById("contact-message"),
+  };
+  const projectTrigger = document.getElementById("project-type-trigger");
+  const projectHidden = document.getElementById("contact-project-type");
+  const submitBtn = contactForm.querySelector(".btn-submit");
+  const whatsappBtn = document.getElementById("contact-whatsapp");
+  const statusBox = document.getElementById("contact-status");
+  const formHint = document.getElementById("contact-form-hint");
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phonePattern = /^\+?[\d\s()-]{7,20}$/;
+
+  if (FORM_ENDPOINT && formHint) {
+    formHint.textContent =
+      "اكتب تفاصيلك وأنا هرد عليك على الإيميل في أقرب وقت — أو كلمني على واتساب.";
+  }
+
+  const setFieldError = (key, message) => {
+    const input = fields[key];
+    const error = document.getElementById(`contact-${key}-error`);
+    if (input) input.setAttribute("aria-invalid", message ? "true" : "false");
+    if (error) {
+      error.textContent = message || "";
+      error.hidden = !message;
+    }
+  };
+
+  const setProjectError = (message) => {
+    const error = document.getElementById("contact-projectType-error");
+    if (projectTrigger)
+      projectTrigger.setAttribute("aria-invalid", message ? "true" : "false");
+    if (error) {
+      error.textContent = message || "";
+      error.hidden = !message;
+    }
+  };
+
+  const hideStatus = () => {
+    statusBox.hidden = true;
+    statusBox.textContent = "";
+    statusBox.className = "form-status";
+  };
+
+  const showStatus = (type, html) => {
+    statusBox.className = `form-status form-status-${type}`;
+    statusBox.innerHTML = html;
+    statusBox.hidden = false;
+  };
+
+  const validate = () => {
+    const errors = {};
+    const name = fields.name.value.trim();
+    const email = fields.email.value.trim();
+    const phone = fields.phone.value.trim();
+    const message = fields.message.value.trim();
+
+    if (!name) errors.name = "اكتب اسمك من فضلك.";
+    else if (name.length < 2) errors.name = "الاسم قصير أوي.";
+
+    if (!email) errors.email = "اكتب بريدك الإلكتروني.";
+    else if (!emailPattern.test(email))
+      errors.email = "صيغة البريد مش صح — مثال: name@email.com";
+
+    if (phone && !phonePattern.test(phone))
+      errors.phone = "رقم الهاتف مش صح — أرقام ومسافات بس.";
+
+    if (!projectHidden.value)
+      errors.projectType = "اختار نوع المشروع من القائمة.";
+
+    if (!message) errors.message = "اكتب تفاصيل المشروع.";
+    else if (message.length < 10)
+      errors.message = "اكتب تفاصيل أكتر شوية (10 حروف على الأقل).";
+
+    setFieldError("name", errors.name);
+    setFieldError("email", errors.email);
+    setFieldError("phone", errors.phone);
+    setProjectError(errors.projectType);
+    setFieldError("message", errors.message);
+
+    if (Object.keys(errors).length) {
+      const firstKey = Object.keys(errors)[0];
+      const target =
+        firstKey === "projectType" ? projectTrigger : fields[firstKey];
+      if (target) target.focus();
+      return null;
+    }
+
+    return {
+      name,
+      email,
+      phone,
+      projectType: projectHidden.value,
+      message,
+    };
+  };
+
+  const buildMessage = (data) => {
+    const lines = [`الاسم: ${data.name}`, `الإيميل: ${data.email}`];
+    if (data.phone) lines.push(`الهاتف: ${data.phone}`);
+    if (data.projectType) lines.push(`نوع المشروع: ${data.projectType}`);
+    if (data.message) {
+      lines.push("", data.message);
+    }
+    return lines.join("\n");
+  };
+
+  const whatsappLink = (text) =>
+    `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+  const buildMailto = (data, body) => {
+    const subject =
+      `رسالة من ${data.name}` +
+      (data.projectType ? ` — ${data.projectType}` : "");
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
+  const resetProjectSelect = () => {
+    if (!projectTrigger) return;
+    projectTrigger.querySelector(".select-text").textContent =
+      "اختر نوع المشروع";
+    projectTrigger.classList.remove("selected");
+    projectTrigger.setAttribute("aria-expanded", "false");
+    projectTrigger.setAttribute("aria-invalid", "false");
+    if (projectHidden) projectHidden.value = "";
+    document
+      .querySelectorAll("#project-type-options .custom-option")
+      .forEach((o) => o.setAttribute("aria-selected", "false"));
+  };
+
+  // Clear an error as soon as the visitor fixes the field.
+  Object.entries(fields).forEach(([key, input]) => {
+    if (!input) return;
+    input.addEventListener("input", () => {
+      setFieldError(key, "");
+      hideStatus();
+    });
+  });
+  if (projectTrigger) {
+    projectTrigger.addEventListener("change", () => {
+      setProjectError("");
+      hideStatus();
+    });
+  }
+
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideStatus();
+
+    const data = validate();
+    if (!data) {
+      showStatus("error", "راجع الحقول المعلّمة بالأحمر وجرب تاني.");
+      return;
+    }
+
+    const body = buildMessage(data);
+    const mailto = buildMailto(data, body);
+
+    if (!FORM_ENDPOINT) {
+      window.location.href = mailto;
+      showStatus(
+        "success",
+        `فتحنا برنامج البريد على جهازك بالرسالة جاهزة. لو ما فتحش، <a href="${mailto}">اضغط هنا</a> أو <a href="${whatsappLink(
+          body,
+        )}" target="_blank" rel="noopener noreferrer">ابعت نفس التفاصيل على واتساب</a>.`,
+      );
+      return;
+    }
+
+    const originalMarkup = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML =
+      '<i class="fa-solid fa-spinner fa-spin me-2"></i> جاري الإرسال...';
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("send failed");
+
+      contactForm.reset();
+      resetProjectSelect();
+      setFieldError("name", "");
+      setFieldError("email", "");
+      setFieldError("phone", "");
+      setFieldError("message", "");
+      showStatus(
+        "success",
+        "وصلت رسالتك ✅ هرد عليك على الإيميل أو واتساب في أقرب وقت.",
+      );
+    } catch {
+      showStatus(
+        "error",
+        `ما قدرناش نبعتها من الموقع. <a href="${mailto}">ابعت نفس الرسالة على الإيميل</a> أو <a href="${whatsappLink(
+          body,
+        )}" target="_blank" rel="noopener noreferrer">على واتساب</a>.`,
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalMarkup;
+    }
+  });
+
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener("click", () => {
+      const raw = {
+        name: fields.name.value.trim(),
+        email: fields.email.value.trim(),
+        phone: fields.phone.value.trim(),
+        projectType: projectHidden.value,
+        message: fields.message.value.trim(),
+      };
+      const hasDetails =
+        raw.name || raw.email || raw.message || raw.projectType || raw.phone;
+      const text = hasDetails
+        ? buildMessage(raw)
+        : "السلام عليكم أحمد، عايز أتكلم معاك بخصوص مشروع أو فرصة شغل.";
+      window.open(
+        whatsappLink(text),
+        "_blank",
+        "noopener,noreferrer",
+      );
+    });
+  }
+}
 
 // =============================================
 // SCROLL TO TOP

@@ -1383,6 +1383,20 @@ html.dark .contact-card {
 .contact-card:hover .contact-icon {
   transform: scale(1.1);
 }
+.contact-card .d-flex {
+  min-width: 0;
+}
+.contact-card .d-flex > div:last-child {
+  min-width: 0;
+}
+.contact-card p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 575px) {
+  .contact-card p[dir="ltr"] {
+    font-size: 0.9rem !important;
+  }
+}
 
 .contact-form-box {
   background: #f8fafc;
@@ -1427,6 +1441,93 @@ html.dark .form-field {
   border-color: var(--primary);
 }
 
+.form-optional {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.form-error {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin: 8px 2px 0;
+}
+html.dark .form-error {
+  color: #fca5a5;
+}
+.form-field[aria-invalid="true"],
+.custom-select-trigger[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.form-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn-whatsapp {
+  width: 100%;
+  background: transparent;
+  color: #128c7e;
+  border: 2px solid #25d366;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+html.dark .btn-whatsapp {
+  color: #4ade80;
+  border-color: #25d366;
+}
+.btn-whatsapp:hover {
+  background: rgba(37, 211, 102, 0.12);
+  transform: translateY(-1px);
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+.form-status {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.form-status[hidden] {
+  display: none;
+}
+.form-status a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.form-status-success {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #047857;
+}
+html.dark .form-status-success {
+  color: #6ee7b7;
+}
+.form-status-error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #b91c1c;
+}
+html.dark .form-status-error {
+  color: #fca5a5;
+}
+
 .custom-select-wrapper {
   position: relative;
 }
@@ -1452,6 +1553,10 @@ html.dark .custom-select-trigger {
 .custom-select-trigger:hover,
 .custom-select-trigger.open {
   border-color: var(--primary);
+}
+.custom-select-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .custom-select-trigger.selected {
   color: #1e293b;
@@ -1492,6 +1597,11 @@ html.dark .custom-option {
 .custom-option:hover {
   background: rgba(var(--primary-rgb), 0.1);
 }
+.custom-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  background: rgba(var(--primary-rgb), 0.1);
+}
 
 .btn-submit {
   width: 100%;
@@ -1509,6 +1619,12 @@ html.dark .custom-option {
 .btn-submit:hover {
   transform: scale(1.02);
   box-shadow: 0 15px 40px rgba(var(--primary-rgb), 0.4);
+}
+.btn-submit:disabled {
+  opacity: 0.75;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
 
 .social-lg-btn {

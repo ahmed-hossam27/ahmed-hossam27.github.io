@@ -1143,70 +1143,148 @@
           <!-- Contact Form -->
           <div class="col-lg-6">
             <div class="contact-form-box">
-              <form id="contact-form">
+              <form id="contact-form" novalidate>
                 <div class="mb-4">
-                  <label class="form-label">الاسم الكامل</label
-                  ><input
+                  <label class="form-label" for="contact-name">الاسم الكامل</label>
+                  <input
                     type="text"
                     class="form-field"
+                    id="contact-name"
+                    name="name"
                     placeholder="أدخل اسمك الكامل"
+                    autocomplete="name"
+                    maxlength="80"
+                    aria-required="true"
+                    aria-describedby="contact-name-error"
                   />
+                  <p class="form-error" id="contact-name-error" hidden></p>
                 </div>
                 <div class="mb-4">
-                  <label class="form-label">البريد الإلكتروني</label
-                  ><input
+                  <label class="form-label" for="contact-email">البريد الإلكتروني</label>
+                  <input
                     type="email"
                     class="form-field"
+                    id="contact-email"
+                    name="email"
                     placeholder="example@email.com"
+                    autocomplete="email"
+                    maxlength="120"
+                    aria-required="true"
+                    aria-describedby="contact-email-error"
+                    dir="ltr"
+                    style="text-align: left"
                   />
+                  <p class="form-error" id="contact-email-error" hidden></p>
                 </div>
                 <div class="mb-4">
-                  <label class="form-label">رقم الهاتف</label
-                  ><input
+                  <label class="form-label" for="contact-phone">
+                    رقم الهاتف <span class="form-optional">(اختياري)</span>
+                  </label>
+                  <input
                     type="tel"
                     class="form-field"
+                    id="contact-phone"
+                    name="phone"
                     placeholder="+20 10 XXXX XXXX"
+                    autocomplete="tel"
+                    maxlength="20"
+                    aria-describedby="contact-phone-error"
+                    dir="ltr"
+                    style="text-align: left"
                   />
+                  <p class="form-error" id="contact-phone-error" hidden></p>
                 </div>
                 <div class="mb-4">
-                  <label class="form-label">نوع المشروع</label>
+                  <label class="form-label" id="project-type-label">نوع المشروع</label>
                   <div class="custom-select-wrapper">
                     <div
                       class="custom-select-trigger"
                       id="project-type-trigger"
+                      role="button"
+                      tabindex="0"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-labelledby="project-type-label"
                     >
                       <span class="select-text">اختر نوع المشروع</span
                       ><i class="fa-solid fa-chevron-down"></i>
                     </div>
-                    <div class="custom-options-list" id="project-type-options">
-                      <div class="custom-option" data-value="موقع ويب">
+                    <input
+                      type="hidden"
+                      id="contact-project-type"
+                      name="projectType"
+                    />
+                    <div
+                      class="custom-options-list"
+                      id="project-type-options"
+                      role="listbox"
+                      aria-labelledby="project-type-label"
+                    >
+                      <div class="custom-option" role="option" data-value="موقع ويب">
                         موقع ويب
                       </div>
-                      <div class="custom-option" data-value="تطبيق React">
+                      <div
+                        class="custom-option"
+                        role="option"
+                        data-value="تطبيق React"
+                      >
                         تطبيق React
                       </div>
-                      <div class="custom-option" data-value="متجر إلكتروني">
+                      <div
+                        class="custom-option"
+                        role="option"
+                        data-value="متجر إلكتروني"
+                      >
                         متجر إلكتروني
                       </div>
-                      <div class="custom-option" data-value="تدريب / وظيفة">
-                        تدريب / وظيفة
+                      <div
+                        class="custom-option"
+                        role="option"
+                        data-value="تدريب-وظيفة"
+                      >
+                        تدريب-وظيفة
                       </div>
-                      <div class="custom-option" data-value="أخرى">أخرى</div>
+                      <div class="custom-option" role="option" data-value="أخرى">
+                        أخرى
+                      </div>
                     </div>
                   </div>
+                  <p class="form-error" id="contact-projectType-error" hidden></p>
                 </div>
                 <div class="mb-4">
-                  <label class="form-label">تفاصيل المشروع</label
-                  ><textarea
+                  <label class="form-label" for="contact-message">تفاصيل المشروع</label>
+                  <textarea
                     class="form-field"
+                    id="contact-message"
+                    name="message"
                     rows="5"
                     placeholder="احكيلي تفاصيل مشروعك..."
+                    maxlength="800"
+                    aria-required="true"
+                    aria-describedby="contact-message-error"
                     style="resize: none"
                   ></textarea>
+                  <p class="form-error" id="contact-message-error" hidden></p>
                 </div>
-                <button type="submit" class="btn-submit">
-                  <i class="fa-solid fa-paper-plane me-2"></i> ابعت الرسالة
-                </button>
+                <div class="form-actions">
+                  <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-paper-plane me-2"></i> ابعت الرسالة
+                  </button>
+                  <button type="button" class="btn-whatsapp" id="contact-whatsapp">
+                    <i class="fa-brands fa-whatsapp me-2"></i> كلمني على واتساب
+                  </button>
+                </div>
+                <p class="form-hint" id="contact-form-hint">
+                  الرسالة بتتفتح في برنامج البريد على جهازك، أو ابعت نفس التفاصيل
+                  على واتساب بضغطة واحدة.
+                </p>
+                <div
+                  class="form-status"
+                  id="contact-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
               </form>
             </div>
           </div>
