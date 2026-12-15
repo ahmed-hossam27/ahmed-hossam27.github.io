@@ -4,7 +4,7 @@
 // add the slug to `availableScreenshots` below. Missing files are never
 // requested, so the console stays clean; the gradient placeholder shows instead.
 // =============================================
-const availableScreenshots = [];
+const availableScreenshots = ["shop-mart", "pulse", "wanderlust", "adasa"];
 const projects = [
   {
     slug: "shop-mart",
