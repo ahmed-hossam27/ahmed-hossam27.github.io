@@ -3,7 +3,7 @@
 Personal portfolio for **Ahmed Hossam**, a junior frontend developer (React.js).
 A single-page, Arabic RTL portfolio built with plain HTML, CSS, Bootstrap 5 RTL and vanilla JavaScript — no build step, no framework, no bundler.
 
-> **Live site:** replace with your deployed URL (see [TODO](#todo)).
+> **Live site:** <https://ahmed-hossam27.github.io/>
 
 ## Features
 
@@ -93,7 +93,7 @@ Keep screenshots reasonably sized (around 1200–1600 px wide, compressed WebP) 
 
 ## TODO
 
-- [ ] Replace the placeholder domain `https://your-portfolio-domain.com/` in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`/`image`) with the real deployed URL.
+- [x] Replace the placeholder domain in `index.html` with the live URL (`https://ahmed-hossam27.github.io/`).
 - [ ] Add real project screenshots (`assets/projects/<slug>.webp`) and register their slugs in `availableScreenshots` in `js/projects.js`.
 - [ ] Optional: set a Formspree (or similar) endpoint in the contact form to receive messages without opening a mail client.
 - [ ] Optional: add an EN/AR language toggle (currently Arabic-only RTL by design).
