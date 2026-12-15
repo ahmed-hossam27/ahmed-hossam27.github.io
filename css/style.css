@@ -52,6 +52,33 @@ html.dark {
 }
 
 /* =============================================
+   KEYBOARD FOCUS & SKIP LINK
+   ============================================= */
+:focus-visible {
+  outline: 3px solid var(--primary-text);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translate(-50%, -180%);
+  z-index: 3000;
+  background: #5b21b6;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease;
+}
+.skip-link:focus {
+  transform: translate(-50%, 0);
+  color: #ffffff;
+}
+
+/* =============================================
    GRADIENT UTILITIES
    ============================================= */
 .gradient-text-primary {

@@ -3,11 +3,88 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>أحمد حسام | مطور واجهات أمامية</title>
+    <title>أحمد حسام | مطور واجهات أمامية React.js</title>
     <meta
       name="description"
-      content="مطور واجهات أمامية (React.js) — خريج دبلومة Route Academy وطالب في الفرقة الرابعة بكلية الحاسبات والمعلومات."
+      content="أحمد حسام — مطور واجهات أمامية (React.js)، خريج دبلومة Route Academy وطالب في كلية الحاسبات والمعلومات. أبني مواقع وواجهات RTL سريعة ومتجاوبة ونشرتها فعلياً."
     />
+    <!-- TODO: replace the placeholder domain with the live deployed URL -->
+    <link rel="canonical" href="https://your-portfolio-domain.com/" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="theme-color" content="#8b5cf6" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="أحمد حسام" />
+    <meta
+      property="og:title"
+      content="أحمد حسام | مطور واجهات أمامية React.js"
+    />
+    <meta
+      property="og:description"
+      content="مطور واجهات أمامية (React.js) — مشاريع منشورة فعلياً، دبلومة Route Academy، وواجهات RTL سريعة ومتجاوبة."
+    />
+    <meta property="og:url" content="https://your-portfolio-domain.com/" />
+    <meta
+      property="og:image"
+      content="https://your-portfolio-domain.com/assets/ahmed-1200.webp"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta
+      property="og:image:alt"
+      content="أحمد حسام — مطور واجهات أمامية React.js"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="أحمد حسام | مطور واجهات أمامية React.js"
+    />
+    <meta
+      name="twitter:description"
+      content="مطور واجهات أمامية (React.js) — مشاريع منشورة فعلياً، دبلومة Route Academy، وواجهات RTL سريعة ومتجاوبة."
+    />
+    <meta
+      name="twitter:image"
+      content="https://your-portfolio-domain.com/assets/ahmed-1200.webp"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="أحمد حسام — مطور واجهات أمامية React.js"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ahmed Hossam",
+        "alternateName": "أحمد حسام",
+        "url": "https://your-portfolio-domain.com/",
+        "image": "https://your-portfolio-domain.com/assets/ahmed-1200.webp",
+        "jobTitle": "Frontend Developer (React.js)",
+        "knowsAbout": [
+          "JavaScript",
+          "React.js",
+          "Next.js",
+          "Tailwind CSS",
+          "HTML",
+          "CSS",
+          "REST APIs"
+        ],
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Route Academy"
+        },
+        "sameAs": [
+          "https://github.com/ahmed-hossam27",
+          "https://linkedin.com/in/ahmed-hossam-848949354"
+        ]
+      }
+    </script>
     <!-- Bootstrap 5 RTL -->
     <link
       rel="stylesheet"
@@ -22,15 +99,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
       rel="stylesheet"
     />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- ===== NAVBAR ===== -->
-    <nav id="header">
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header id="header">
       <div
         class="container px-4 px-md-5 d-flex justify-content-between align-items-center"
       >
@@ -58,8 +136,9 @@
         </button>
 
         <!-- Nav Links: order-2 = شمال -->
-        <div
+        <nav
           class="nav-links d-none d-lg-flex align-items-center gap-3 gap-xl-4 order-2"
+          aria-label="التنقل الرئيسي"
         >
           <a
             class="nav-link-custom"
@@ -111,53 +190,53 @@
               ></i>
             </span>
           </button>
-        </div>
+        </nav>
       </div>
 
       <!-- Mobile Menu -->
-      <div id="mobileMenu" class="d-none px-4 pb-4">
+      <nav
+        id="mobileMenu"
+        class="d-none px-4 pb-4"
+        aria-label="قائمة التنقل للموبايل"
+      >
         <div class="d-flex flex-column gap-3 pt-3">
           <a
             class="nav-link-custom"
             href="#hero-section"
-            onclick="closeMobileMenu()"
             >الرئيسية</a
           >
-          <a class="nav-link-custom" href="#about" onclick="closeMobileMenu()"
+          <a class="nav-link-custom" href="#about"
             >عني</a
           >
           <a
             class="nav-link-custom"
             href="#skills-section"
-            onclick="closeMobileMenu()"
             >المهارات</a
           >
           <a
             class="nav-link-custom"
             href="#portfolio"
-            onclick="closeMobileMenu()"
             >المشاريع</a
           >
           <a
             class="nav-link-custom"
             href="#experience"
-            onclick="closeMobileMenu()"
             >رحلتي</a
           >
           <a
             class="nav-link-custom"
             href="#services"
-            onclick="closeMobileMenu()"
             >خدماتي</a
           >
-          <a class="nav-link-custom" href="#contact" onclick="closeMobileMenu()"
+          <a class="nav-link-custom" href="#contact"
             >تواصل</a
           >
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
 
-    <!-- ===== HERO SECTION ===== -->
+    <main id="main-content">
+      <!-- ===== HERO SECTION ===== -->
     <section id="hero-section">
       <div class="hero-bg"></div>
       <div class="dot-pattern"></div>
@@ -1294,6 +1373,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
     <footer id="footer">
@@ -1368,7 +1448,12 @@
     </button>
 
     <!-- Settings Toggle Button -->
-    <button id="settings-toggle" aria-label="تخصيص المظهر">
+    <button
+      id="settings-toggle"
+      aria-label="تخصيص المظهر"
+      aria-controls="settings-sidebar"
+      aria-expanded="false"
+    >
       <i class="fa-solid fa-gear fs-5"></i>
     </button>
 
@@ -1380,6 +1465,7 @@
         </h3>
         <button
           id="close-settings"
+          aria-label="إغلاق إعدادات المظهر"
           style="
             width: 32px;
             height: 32px;
@@ -1445,10 +1531,13 @@
     </div>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    ></script>
     <!-- Projects data + rendering -->
-    <script src="js/projects.js"></script>
+    <script defer src="js/projects.js"></script>
     <!-- Custom JS -->
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js"></script>
   </body>
 </html>

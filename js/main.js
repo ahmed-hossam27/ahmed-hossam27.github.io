@@ -121,6 +121,10 @@ function closeMobileMenu() {
     .setAttribute("aria-expanded", "false");
 }
 
+document
+  .querySelectorAll("#mobileMenu a")
+  .forEach((link) => link.addEventListener("click", closeMobileMenu));
+
 // =============================================
 // ACTIVE NAV ON SCROLL (SCROLL SPY)
 // =============================================
@@ -157,21 +161,45 @@ function updateActiveNav() {
   });
 
   const mapped = sectionNavMap[current] || current;
-  navLinks.forEach((link) =>
-    link.classList.toggle("active-nav", link.dataset.section === mapped),
-  );
+  navLinks.forEach((link) => {
+    const isActive = link.dataset.section === mapped;
+    link.classList.toggle("active-nav", isActive);
+    if (isActive) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
 }
 
 window.addEventListener("scroll", updateActiveNav, { passive: true });
 updateActiveNav();
 
 // =============================================
+// SWITCHER FONTS (lazy-loaded on demand)
+// =============================================
+let switcherFontsLoaded = false;
+function loadSwitcherFonts() {
+  if (switcherFontsLoaded) return;
+  switcherFontsLoaded = true;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href =
+    "https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@200..1000&display=swap";
+  document.head.appendChild(link);
+}
+
+// =============================================
 // SETTINGS SIDEBAR
 // =============================================
-document.getElementById("settings-toggle").onclick = () =>
-  document.getElementById("settings-sidebar").classList.toggle("open");
-document.getElementById("close-settings").onclick = () =>
-  document.getElementById("settings-sidebar").classList.remove("open");
+const settingsSidebar = document.getElementById("settings-sidebar");
+const settingsToggleBtn = document.getElementById("settings-toggle");
+settingsToggleBtn.addEventListener("click", () => {
+  loadSwitcherFonts();
+  const open = settingsSidebar.classList.toggle("open");
+  settingsToggleBtn.setAttribute("aria-expanded", String(open));
+});
+document.getElementById("close-settings").addEventListener("click", () => {
+  settingsSidebar.classList.remove("open");
+  settingsToggleBtn.setAttribute("aria-expanded", "false");
+});
 
 // =============================================
 // FONTS
@@ -190,11 +218,16 @@ function applyFont(font) {
   localStorage.setItem("font", font);
 }
 
-document
-  .querySelectorAll(".font-option-btn")
-  .forEach((btn) => (btn.onclick = () => applyFont(btn.dataset.font)));
+document.querySelectorAll(".font-option-btn").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    if (btn.dataset.font !== "tajawal") loadSwitcherFonts();
+    applyFont(btn.dataset.font);
+  }),
+);
 
-applyFont(localStorage.getItem("font") || "tajawal");
+const initialFont = localStorage.getItem("font") || "tajawal";
+if (initialFont !== "tajawal") loadSwitcherFonts();
+applyFont(initialFont);
 
 // =============================================
 // RESET SETTINGS
