@@ -1,8 +1,10 @@
 // =============================================
 // PROJECTS DATA
-// Screenshots live at assets/projects/<slug>.webp. Until a file exists,
-// the gradient placeholder behind it stays visible.
+// Screenshots are optional: put the file at assets/projects/<slug>.webp and
+// add the slug to `availableScreenshots` below. Missing files are never
+// requested, so the console stays clean; the gradient placeholder shows instead.
 // =============================================
+const availableScreenshots = [];
 const projects = [
   {
     slug: "shop-mart",
@@ -91,6 +93,27 @@ const projects = [
 // =============================================
 // RENDER PROJECT CARDS
 // =============================================
+const techIcons = {
+  React: { icon: "fa-brands fa-react", color: "#61dafb" },
+  "Next.js": { letter: "N" },
+  "Tailwind CSS": { icon: "fa-solid fa-wind", color: "#06b6d4" },
+  "REST API": { icon: "fa-solid fa-plug", color: "#10b981" },
+  "REST APIs": { icon: "fa-solid fa-plug", color: "#10b981" },
+  "React Router": { icon: "fa-solid fa-route", color: "#f44250" },
+  JavaScript: { icon: "fa-brands fa-js", color: "#eab308" },
+  "GitHub Pages": { icon: "fa-brands fa-github" },
+};
+
+const renderTechChip = (name) => {
+  const meta = techIcons[name] || { icon: "fa-solid fa-code" };
+  const glyph = meta.letter
+    ? `<span class="tech-letter" aria-hidden="true">${meta.letter}</span>`
+    : `<i class="${meta.icon}"${
+        meta.color ? ` style="color: ${meta.color}"` : ""
+      } aria-hidden="true"></i>`;
+  return `<span class="tech-tag">${glyph}<span>${name}</span></span>`;
+};
+
 const buildProjectCard = (p) => `
   <div class="${p.featured ? "col-12" : "col-md-6"}">
     <article class="case-card ${p.featured ? "case-card-featured" : ""} h-100">
@@ -116,7 +139,7 @@ const buildProjectCard = (p) => `
             .join("")}
         </ul>
         <div class="case-tech">
-          ${p.tech.map((t) => `<span class="tech-tag">${t}</span>`).join("")}
+          ${p.tech.map(renderTechChip).join("")}
         </div>
         <div class="case-actions">
           <a
@@ -146,32 +169,23 @@ const projectsGrid = document.getElementById("projects-grid");
 if (projectsGrid) {
   projectsGrid.innerHTML = projects.map(buildProjectCard).join("");
 
-  // Only load a screenshot when the file actually exists (HEAD check), so a
-  // missing image never shows a broken icon or a console error. Meanwhile the
-  // gradient placeholder stays visible.
+  // Screenshot is mounted only for slugs listed in `availableScreenshots`.
   projectsGrid.querySelectorAll("article.case-card").forEach((card, i) => {
     const project = projects[i];
     const media = card.querySelector(".case-media");
-    if (!project || !media) return;
+    if (!project || !media || !availableScreenshots.includes(project.slug))
+      return;
 
-    fetch(project.image, { method: "HEAD", cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) return;
-
-        const img = document.createElement("img");
-        img.className = "case-shot";
-        img.src = project.image;
-        img.alt = `${project.title} — لقطة من الموقع`;
-        img.width = 1440;
-        img.height = 900;
-        img.decoding = "async";
-        img.addEventListener("load", () => img.classList.add("is-loaded"));
-        img.addEventListener("error", () => img.remove());
-        media.appendChild(img);
-      })
-      .catch(() => {
-        // Offline or HEAD unsupported: keep the gradient placeholder.
-      });
+    const img = document.createElement("img");
+    img.className = "case-shot";
+    img.src = project.image;
+    img.alt = `${project.title} — لقطة من الموقع`;
+    img.width = 1440;
+    img.height = 900;
+    img.decoding = "async";
+    img.addEventListener("load", () => img.classList.add("is-loaded"));
+    img.addEventListener("error", () => img.remove());
+    media.appendChild(img);
   });
 }
 

@@ -32,7 +32,7 @@
     <!-- ===== NAVBAR ===== -->
     <nav id="header">
       <div
-        class="container px-4 px-md-5 py-4 d-flex justify-content-between align-items-center"
+        class="container px-4 px-md-5 d-flex justify-content-between align-items-center"
       >
         <!-- Logo: order-1 = يمين -->
         <div class="d-flex align-items-center gap-3 order-1">
@@ -49,6 +49,9 @@
         <button
           class="btn d-lg-none p-2 order-2"
           id="mobileMenuToggle"
+          aria-label="فتح قائمة التنقل"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
           style="color: var(--primary)"
         >
           <i class="fa-solid fa-bars fs-4"></i>
@@ -332,7 +335,7 @@
       <div class="blob deco-blob-primary" style="top: 0; left: 25%"></div>
       <div class="blob deco-blob-secondary" style="bottom: 0; right: 25%"></div>
       <div class="container px-4 px-md-5 position-relative" style="z-index: 10">
-        <div class="text-center mb-5">
+        <div class="text-center section-head">
           <span class="section-eyebrow">من أنا</span>
           <h2 class="section-title mb-3">
             عن <span class="gradient-text-primary">أحمد حسام</span>
@@ -524,8 +527,8 @@
     <section id="skills-section">
       <div class="blob deco-blob-secondary" style="bottom: 0; right: 33%"></div>
       <div class="container px-4 px-md-5 position-relative" style="z-index: 10">
-        <div class="text-center mb-5">
-          <span class="section-eyebrow" style="color: var(--secondary)"
+        <div class="text-center section-head">
+          <span class="section-eyebrow" style="color: var(--secondary-text)"
             >ما أتقنه</span
           >
           <h2 class="section-title mb-3">
@@ -665,13 +668,13 @@
     <section id="portfolio">
       <div class="blob deco-blob-primary" style="top: 25%; left: 25%"></div>
       <div class="container px-4 px-md-5 position-relative" style="z-index: 10">
-        <div class="text-center mb-5">
+        <div class="text-center section-head">
           <span class="section-eyebrow">أعمالي</span>
           <h2 class="section-title mb-3">
             مشاريع <span class="gradient-text-primary">مختارة</span>
           </h2>
           <div class="section-divider"></div>
-          <p class="fs-5 mt-4 mx-auto" style="color: var(--muted); max-width: 560px">
+          <p class="section-lead">
             أربع مشاريع بنيتها ونشرتها فعليًا — كل واحدة ليها رابط تجربة ورابط كود.
           </p>
         </div>
@@ -706,8 +709,8 @@
     <section id="experience">
       <div class="blob deco-blob-secondary" style="top: 33%; right: 25%"></div>
       <div class="container px-4 px-md-5 position-relative" style="z-index: 10">
-        <div class="text-center mb-5">
-          <span class="section-eyebrow" style="color: var(--secondary)"
+        <div class="text-center section-head">
+          <span class="section-eyebrow" style="color: var(--secondary-text)"
             >مسيرتي</span
           >
           <h2 class="section-title mb-3">
@@ -737,7 +740,7 @@
                   class="exp-tag"
                   style="
                     background: rgba(var(--primary-rgb), 0.2);
-                    color: var(--primary);
+                    color: var(--primary-text);
                   "
                   >أكتوبر 2026</span
                 >
@@ -784,7 +787,7 @@
                   class="exp-tag"
                   style="
                     background: rgba(var(--secondary-rgb), 0.2);
-                    color: var(--secondary);
+                    color: var(--secondary-text);
                   "
                   >الفرقة الرابعة</span
                 >
@@ -906,8 +909,8 @@
     <section id="services">
       <div class="blob deco-blob-accent" style="top: 0; left: 33%"></div>
       <div class="container px-4 px-md-5 position-relative" style="z-index: 10">
-        <div class="text-center mb-5">
-          <span class="section-eyebrow" style="color: var(--accent)"
+        <div class="text-center section-head">
+          <span class="section-eyebrow" style="color: var(--accent-text)"
             >خدماتي</span
           >
           <h2 class="section-title mb-3">
@@ -1015,13 +1018,13 @@
     <section id="contact">
       <div class="blob deco-blob-primary" style="bottom: 0; right: 25%"></div>
       <div class="container px-4 px-md-5 position-relative" style="z-index: 10">
-        <div class="text-center mb-5">
+        <div class="text-center section-head">
           <span class="section-eyebrow">تواصل معي</span>
           <h2 class="section-title mb-3">
             يلا نبدأ <span class="gradient-text-primary">مشروعك</span>
           </h2>
           <div class="section-divider"></div>
-          <p class="fs-5 mt-4 mx-auto" style="color: var(--muted); max-width: 500px">
+          <p class="section-lead">
             عندك مشروع محتاج واجهة؟ ابعتلي التفاصيل وأنا هرد عليك.
           </p>
         </div>

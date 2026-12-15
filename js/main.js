@@ -106,11 +106,19 @@ setDark(savedMode !== "light");
 // =============================================
 document.getElementById("mobileMenuToggle").onclick = () => {
   const menu = document.getElementById("mobileMenu");
+  const toggle = document.getElementById("mobileMenuToggle");
   menu.classList.toggle("d-none");
+  toggle.setAttribute(
+    "aria-expanded",
+    String(!menu.classList.contains("d-none")),
+  );
 };
 
 function closeMobileMenu() {
   document.getElementById("mobileMenu").classList.add("d-none");
+  document
+    .getElementById("mobileMenuToggle")
+    .setAttribute("aria-expanded", "false");
 }
 
 // =============================================
@@ -561,3 +569,76 @@ window.addEventListener(
   { passive: true },
 );
 scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+// =============================================
+// NAVBAR STATE
+// =============================================
+const header = document.getElementById("header");
+const updateHeaderState = () =>
+  header.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", updateHeaderState, { passive: true });
+updateHeaderState();
+
+// =============================================
+// SCROLL REVEAL
+// =============================================
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const revealSelectors = [
+    ".section-head",
+    ".terminal-card",
+    ".stat-card",
+    ".skill-card",
+    ".case-card",
+    ".timeline-item",
+    ".cert-card",
+    ".service-card",
+    ".contact-card",
+    ".contact-form-box",
+    ".github-strip",
+  ];
+  const revealTargets = [
+    ...new Set(document.querySelectorAll(revealSelectors.join(","))),
+  ];
+  const delayCounters = new WeakMap();
+
+  revealTargets.forEach((el) => {
+    const seen = delayCounters.get(el.parentElement) || 0;
+    delayCounters.set(el.parentElement, seen + 1);
+    el.classList.add("reveal");
+    el.style.setProperty("--reveal-delay", `${Math.min(seen, 4) * 70}ms`);
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+  );
+
+  revealTargets.forEach((el) => revealObserver.observe(el));
+
+  // Jumping straight to an anchor should never leave content invisible.
+  const revealWithin = (hash) => {
+    if (!hash) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    target
+      .querySelectorAll(".reveal")
+      .forEach((el) => el.classList.add("is-visible"));
+  };
+  revealWithin(window.location.hash);
+  window.addEventListener("hashchange", () =>
+    revealWithin(window.location.hash),
+  );
+  window.addEventListener("beforeprint", () =>
+    revealTargets.forEach((el) => el.classList.add("is-visible")),
+  );
+}
