@@ -80,7 +80,7 @@ const Hero = () => {
                 alt={photo.alt}
                 fetchPriority="high"
                 decoding="async"
-                className="relative aspect-square w-full rounded-2xl border border-border object-cover"
+                className="relative h-auto w-full rounded-2xl border border-border object-cover object-center"
               />
             </div>
             <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-xs text-muted">
