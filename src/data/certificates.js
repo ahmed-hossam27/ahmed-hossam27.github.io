@@ -2,6 +2,7 @@ export const certificates = [
   {
     id: 'route-diploma',
     title: 'Frontend Development Diploma',
+    timelineTitle: 'Completed the Frontend Development Diploma at Route Academy',
     issuer: 'Route Academy',
     provider: 'Route Academy',
     date: 'October 2026',
@@ -25,6 +26,7 @@ export const certificates = [
   {
     id: 'bootcamp',
     title: 'Front-End Bootcamp Program',
+    timelineTitle: 'Completed a Front-End Bootcamp Program (one week, intensive)',
     issuer: null,
     provider: null,
     date: 'September 2026',
@@ -33,3 +35,10 @@ export const certificates = [
     topics: [],
   },
 ]
+
+export const education = {
+  date: 'Present',
+  title: 'B.Sc. in Computer Science',
+  institution: 'Faculty of Computers and Information, October 6 University',
+  detail: 'Currently in the 4th year.',
+}
