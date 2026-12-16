@@ -55,10 +55,10 @@ const Hero = () => {
               </a>
             </div>
 
-            <ul className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
+            <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 font-mono text-[13px] text-text/90">
               {hero.tech.map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-accent/70" aria-hidden="true" />
+                  <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
                   {item}
                 </li>
               ))}

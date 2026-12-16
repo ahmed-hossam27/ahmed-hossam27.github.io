@@ -17,11 +17,15 @@ const Services = () => (
         />
       </Reveal>
 
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 flex flex-wrap justify-center gap-4">
         {profile.services.map((service, index) => {
           const Icon = icons[service.icon] ?? Layout
           return (
-            <Reveal key={service.title} delay={index * 0.05} className="h-full">
+            <Reveal
+              key={service.title}
+              delay={index * 0.05}
+              className="h-full w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]"
+            >
               <article className="flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40">
                 <span className="inline-flex w-fit rounded-lg border border-border bg-surface-2 p-2 text-accent">
                   <Icon size={18} aria-hidden="true" />
