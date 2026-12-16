@@ -49,7 +49,7 @@ const CertificateLightbox = ({ certificate, onClose }) => {
     }
   }, [onClose])
 
-  const source = certificate.issuer ?? certificate.provider
+  const source = certificate.provider ?? certificate.issuer
 
   return createPortal(
     <div
@@ -83,7 +83,7 @@ const CertificateLightbox = ({ certificate, onClose }) => {
         <div className="mt-5 pr-10">
           <h3 className="text-lg font-semibold tracking-tight text-text">{certificate.title}</h3>
           <p className="mt-1 font-mono text-xs text-muted">
-            {[source, certificate.date].filter(Boolean).join(' · ')}
+            {[source ? `Issued by ${source}` : null, certificate.date].filter(Boolean).join(' · ')}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{certificate.description}</p>
         </div>

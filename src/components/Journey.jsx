@@ -29,7 +29,9 @@ const CertificateCard = ({ certificate, onOpen }) => (
         {certificate.title}
       </span>
       {certificate.provider !== null && (
-        <span className="mt-0.5 block text-xs text-muted">{certificate.provider}</span>
+        <span className="mt-0.5 block text-xs text-muted">
+          Issued by {certificate.provider}
+        </span>
       )}
       <span className="mt-0.5 block font-mono text-[11px] text-muted">{certificate.date}</span>
     </span>
@@ -71,7 +73,9 @@ const Journey = () => {
                   {certificate.timelineTitle}
                 </h3>
                 {certificate.provider !== null && (
-                  <p className="mt-1.5 font-mono text-xs text-muted">{certificate.provider}</p>
+                  <p className="mt-1.5 font-mono text-xs text-muted">
+                    Issued by {certificate.provider}
+                  </p>
                 )}
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                   {certificate.description}
