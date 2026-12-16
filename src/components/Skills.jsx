@@ -1,0 +1,51 @@
+import { Code2, Layers, Palette, Plug, Wrench } from 'lucide-react'
+import { profile } from '../data/profile.js'
+import Reveal from './Reveal.jsx'
+import SectionHeader from './SectionHeader.jsx'
+
+const icons = { Code2, Layers, Palette, Plug, Wrench }
+
+const Skills = () => (
+  <section id="skills" className="border-b border-border py-24 md:py-32">
+    <div className="mx-auto max-w-[1120px] px-6">
+      <Reveal>
+        <SectionHeader
+          number="02"
+          label="Skills"
+          title="Skills & tools"
+          description="The stack I use to design, build and ship frontend work."
+        />
+      </Reveal>
+
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {profile.skills.map((group, index) => {
+          const Icon = icons[group.icon] ?? Code2
+          return (
+            <Reveal key={group.group} delay={index * 0.05}>
+              <div className="h-full rounded-xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex rounded-lg border border-border bg-surface-2 p-2 text-accent">
+                    <Icon size={16} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-sm font-semibold text-text">{group.group}</h3>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] leading-relaxed text-muted"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          )
+        })}
+      </div>
+    </div>
+  </section>
+)
+
+export default Skills
