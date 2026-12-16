@@ -64,9 +64,9 @@ const Journey = () => {
         </Reveal>
 
         <ol className="relative mt-14 space-y-12 border-l border-border pl-6 md:pl-10">
-          {certificates.map((certificate, index) => (
-            <Reveal key={certificate.id}>
-              <li className="relative">
+          {certificates.map((certificate) => (
+            <li key={certificate.id} className="relative">
+              <Reveal>
                 <TimelineDot />
                 <p className="font-mono text-xs text-accent">{certificate.date}</p>
                 <h3 className="mt-2 max-w-2xl text-xl font-semibold tracking-tight md:text-2xl">
@@ -97,12 +97,12 @@ const Journey = () => {
                 <div className="mt-6 max-w-md">
                   <CertificateCard certificate={certificate} onOpen={setActive} />
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
 
-          <Reveal>
-            <li className="relative">
+          <li className="relative">
+            <Reveal>
               <TimelineDot muted />
               <p className="font-mono text-xs text-accent">{education.date}</p>
               <h3 className="mt-2 flex items-center gap-2.5 max-w-2xl text-xl font-semibold tracking-tight md:text-2xl">
@@ -111,8 +111,8 @@ const Journey = () => {
               </h3>
               <p className="mt-2 text-sm text-text">{education.institution}</p>
               <p className="mt-1.5 text-sm text-muted">{education.detail}</p>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         </ol>
       </div>
 
