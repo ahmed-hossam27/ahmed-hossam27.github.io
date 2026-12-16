@@ -68,7 +68,7 @@ const Hero = () => {
           <Reveal delay={0.12} className="mx-auto w-full max-w-sm lg:max-w-none">
             <div className="relative">
               <div
-                className="absolute -inset-5 rounded-[2rem] bg-accent/10 blur-2xl"
+                className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.2),transparent)]"
                 aria-hidden="true"
               />
               <img
@@ -78,6 +78,8 @@ const Hero = () => {
                 width={photo.width}
                 height={photo.height}
                 alt={photo.alt}
+                fetchPriority="high"
+                decoding="async"
                 className="relative aspect-square w-full rounded-2xl border border-border object-cover"
               />
             </div>

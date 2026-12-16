@@ -1,100 +1,108 @@
-# Ahmed Hossam — Frontend Portfolio (React.js)
+# Ahmed Hossam — Portfolio
 
-Personal portfolio for **Ahmed Hossam**, a junior frontend developer (React.js).
-A single-page, Arabic RTL portfolio built with plain HTML, CSS, Bootstrap 5 RTL and vanilla JavaScript — no build step, no framework, no bundler.
+The personal portfolio of Ahmed Hossam, a frontend developer from Cairo, Egypt. It is a single-page React app with a dark, minimal developer-focused design, built with Vite, React 18, and Tailwind CSS.
 
-> **Live site:** <https://ahmed-hossam27.github.io/>
+Live site: https://ahmed-hossam27.github.io/
 
-## Features
+## Stack
 
-- Arabic RTL layout with Egyptian-dialect copy.
-- Dark mode by default with a light theme toggle, plus accent-color and font (Tajawal / Cairo / Alexandria) customization saved in `localStorage`.
-- Sections: Hero, About, Skills, Projects, Journey (diploma, certificate, education), Services, Contact, Footer.
-- Project case-study cards rendered from a small data module (`js/projects.js`) with live demo links, GitHub repo links and tech chips with icons.
-- GitHub public-repo count fetched from the GitHub API.
-- Certificate modal (Bootstrap) and real contact options: email (`mailto:`), WhatsApp, and an optional form endpoint.
-- Smooth scroll-spy navigation, sticky blurred navbar, mobile menu with ARIA state, and scroll-reveal animations via `IntersectionObserver` with full `prefers-reduced-motion` support.
-- SEO/social: Arabic title and description, canonical placeholder, Open Graph + Twitter card using the cropped hero photo, JSON-LD `Person` schema, and SVG favicon.
-- Accessibility: semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip link, visible `:focus-visible` styles, alt text on all images, Arabic `aria-label` attributes.
-- Performance: hand-written CSS/JS, deferred scripts, lazy-loaded images, fonts loaded on demand.
+- **Vite** — dev server and production build
+- **React 18** — function components and hooks, JavaScript (JSX)
+- **Tailwind CSS v4** — via the official `@tailwindcss/vite` plugin
+- **IntersectionObserver + CSS transitions** — subtle scroll reveals that respect `prefers-reduced-motion` (no animation library)
+- **lucide-react** — icons
+- **Fonts** — Inter (text and headings) and JetBrains Mono (labels, tags, dates) from Google Fonts
 
-## Tech stack
+## Scripts
 
-- HTML5 + CSS3 (custom properties, logical properties, grid/flex)
-- Bootstrap 5.3 RTL (CDN)
-- Font Awesome 6 (CDN)
-- Google Fonts: Tajawal (loaded initially), Cairo + Alexandria (lazy-loaded when needed)
-- Vanilla JavaScript (ES6+, `const`/`let`, arrow functions)
+| Command           | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `npm install`     | Install dependencies                          |
+| `npm run dev`     | Start the local dev server with hot reload     |
+| `npm run build`   | Create the production build in `dist/`        |
+| `npm run preview` | Preview the production build locally          |
 
-## Folder structure
+Run `npm run dev` and open the URL printed in the terminal (usually http://localhost:5173).
+
+## Structure
 
 ```text
-portfolio/
-├── index.html                  # Single page markup + SEO meta + JSON-LD
-├── css/
-│   └── style.css               # Theme variables, layout, components, responsive + reveal/print/reduced-motion rules
-├── js/
-│   ├── projects.js             # Project data, case-study card rendering, tech icons, GitHub stats
-│   └── main.js                 # Theme/font settings, mobile menu, scroll-spy, reveal observer, certificate modal, contact form
-├── assets/
-│   ├── ahmed-600.webp          # Cropped profile photo (1x)
-│   ├── ahmed-1200.webp         # Cropped profile photo (2x + OG image)
-│   ├── route-certificate.webp  # Route Academy certificate
-│   ├── Ahmed-Hossam-CV.pdf     # Downloadable CV
-│   └── favicon.svg             # Site favicon
-├── sources/                    # (git-ignored) original uncropped photo/certificate — never referenced by the page
-├── .gitignore
-├── BRIEF.md                    # Project brief / roadmap
-└── README.md
+.
+├── .github/workflows/deploy.yml   # GitHub Pages deployment
+├── index.html                     # HTML shell, fonts, SEO meta, JSON-LD
+├── public/                        # Static files copied as-is to dist/
+│   ├── Ahmed-Hossam-CV.pdf
+│   ├── ahmed-600.webp / ahmed-1200.webp
+│   ├── route-certificate.webp
+│   ├── bootcamp-certificate.jpg
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── projects/                  # Project screenshots (16:10 WebP)
+├── src/
+│   ├── App.jsx                    # Page shell and section order
+│   ├── main.jsx                   # React entry point
+│   ├── index.css                  # Tailwind import, theme tokens, base styles
+│   ├── components/                # Navbar, Hero, About, Skills, Projects, Journey,
+│   │                              # Services, Contact, Footer, lightbox, etc.
+│   └── data/
+│       ├── profile.js             # Bio, contact details, skills, services, meta
+│       ├── projects.js            # Project cards and links
+│       └── certificates.js        # Certificates, topics and education entry
+└── vite.config.js
 ```
 
-## How to run locally
+All visible content lives in `src/data/*.js` and is rendered by the components in `src/components/`.
 
-No install or build step is required.
+## Contact form
 
-1. Clone or download the repo.
-2. Open the folder in VS Code and run it with **Live Server** (right-click `index.html` → *Open with Live Server*), **or** serve it with any static server:
+The form works without a backend:
 
-   ```bash
-   npx serve .
-   # or
-   python -m http.server 5500
-   ```
+- **Default:** submitting opens the visitor's email app with the message pre-filled, and shows a note with a pre-filled WhatsApp fallback. Nothing claims to be sent.
+- **With an endpoint:** set `VITE_FORM_ENDPOINT` in `.env.local` (or as a repository variable/secret for builds) to a URL that accepts a JSON `POST` with `{ name, email, subject, message }`. The form then sends with `fetch`, shows success only on a successful response, and shows an error state with direct email and WhatsApp fallbacks on failure.
 
-3. Open `http://localhost:5500/` (or the Live Server URL).
+```bash
+# .env.local
+VITE_FORM_ENDPOINT=https://your-form-endpoint.example
+```
 
-> Opening `index.html` directly via `file://` mostly works, but a local server is recommended so fetch requests (GitHub stats) and external assets behave correctly.
+`.env*` files are git-ignored.
 
-## Deploy to GitHub Pages
+## Adding a project
 
-1. Push the repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then **Save**.
-5. Wait a minute — the site will be live at `https://<username>.github.io/<repo>/`.
-6. Update the canonical/Open Graph URLs in `index.html` with the final domain.
+1. Add a 16:10 screenshot to `public/projects/<slug>.webp` (recommended 1440×900).
+2. Add an entry to `src/data/projects.js`:
 
-No `npm run build` is needed because the site is fully static.
+```js
+{
+  slug: 'my-project',
+  title: 'My Project',
+  featured: false, // true renders a large alternating row
+  pitch: 'One-line summary of what it does.',
+  features: ['Feature or detail worth noting.', 'Another one.'],
+  tech: ['React', 'Tailwind CSS'],
+  image: '/projects/my-project.webp',
+  width: 1440,
+  height: 900,
+  alt: 'Descriptive alt text for the screenshot',
+  live: 'https://example.vercel.app/',
+  repo: 'https://github.com/ahmed-hossam27/my-project',
+}
+```
 
-## Adding project screenshots
+The Projects section picks up featured entries first and renders them as large rows, with the rest in a two-column grid.
 
-Screenshots currently show a styled gradient placeholder. To show a real screenshot:
+## Deployment
 
-1. Save the image as **WebP** at `assets/projects/<slug>.webp`, where `<slug>` is one of the project slugs in `js/projects.js`: `shop-mart`, `pulse`, `wanderlust`, `adasa`.
-2. Add that slug to the `availableScreenshots` array at the top of `js/projects.js`, for example:
+The site deploys to GitHub Pages through GitHub Actions:
 
-   ```js
-   const availableScreenshots = ["shop-mart", "pulse"];
-   ```
+1. Merge the `react-rebuild` branch into `main` and push `main`.
+2. In the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/deploy.yml`, builds with Node 20, and publishes `dist/` using the official Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`). The workflow can also be started manually from the Actions tab.
 
-3. Reload the page. Cards in the list will render `assets/projects/<slug>.webp`; the rest keep their placeholder.
+`vite.config.js` sets `base: '/'` because the site is served from the root of the `ahmed-hossam27.github.io` user site. If you host it under a repository subpath instead, change `base` to `/<repo-name>/`.
 
-Keep screenshots reasonably sized (around 1200–1600 px wide, compressed WebP) so the site stays lightweight.
+## TODOs
 
-## TODO
-
-- [x] Replace the placeholder domain in `index.html` with the live URL (`https://ahmed-hossam27.github.io/`).
-- [ ] Add real project screenshots (`assets/projects/<slug>.webp`) and register their slugs in `availableScreenshots` in `js/projects.js`.
-- [ ] Optional: set a Formspree (or similar) endpoint in the contact form to receive messages without opening a mail client.
-- [ ] Optional: add an EN/AR language toggle (currently Arabic-only RTL by design).
-- [ ] Optional: integrate the CV download and certificate as editable sources if they change.
+- Set `VITE_FORM_ENDPOINT` if you want server-side form delivery instead of the `mailto:` fallback.
+- `public/bootcamp-certificate.jpg` is a JPEG kept under a `.jpg` name (the original was supplied as `.webp.jpeg`). Convert it to a real WebP and update the path in `src/data/certificates.js` if you want a smaller asset.
+- Replace the copied portrait and project screenshots if newer ones become available.
