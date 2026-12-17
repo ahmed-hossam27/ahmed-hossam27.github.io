@@ -4,6 +4,7 @@ export const projects = [
     title: 'ShopMart',
     featured: true,
     pitch: 'Full e-commerce storefront built with Next.js, the final project of the Route Academy diploma.',
+    role: 'Designed and built end to end',
     features: [
       'Auth flows: login, register, forgot/reset and change password with protected routes.',
       'Products, brands and categories with search, filters sidebar and grid/list toggle.',
@@ -24,6 +25,7 @@ export const projects = [
     title: 'Pulse',
     featured: true,
     pitch: 'A social media app with real authentication and full post and comment management.',
+    role: 'Designed and built end to end',
     features: [
       'Persistent token-based sessions and protected routes.',
       'Full CRUD for posts and comments against the Route Posts API.',
@@ -43,6 +45,7 @@ export const projects = [
     title: 'Wanderlust',
     featured: false,
     pitch: 'A travel-planning single-page app powered by third-party APIs.',
+    role: 'Designed and built end to end',
     features: [
       'Public holidays, long weekends and events with filters.',
       'Weather, currency converter and sunrise/sunset times.',
@@ -62,6 +65,7 @@ export const projects = [
     title: 'Adasa',
     featured: false,
     pitch: 'A multi-page photography blog with search, filtering and pagination.',
+    role: 'Designed and built end to end',
     features: [
       'React Router pages: home, blog, post details, custom 404.',
       'Search, category filtering, pagination and grid/list toggle.',
@@ -76,3 +80,5 @@ export const projects = [
     repo: 'https://github.com/ahmed-hossam27/adasa_1',
   },
 ]
+
+export const projectFilters = ['All', 'Next.js', 'React', 'Tailwind']
