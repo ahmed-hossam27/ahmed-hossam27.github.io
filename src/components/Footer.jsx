@@ -9,7 +9,7 @@ const socials = [
 ]
 
 const Footer = () => (
-  <footer className="py-12">
+  <footer className="py-12 md:py-14">
     <div className="mx-auto max-w-[1120px] px-6">
       <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
         <div>

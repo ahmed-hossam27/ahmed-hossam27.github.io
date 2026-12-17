@@ -22,13 +22,13 @@ const contactItems = [
   },
   {
     label: 'LinkedIn',
-    value: 'https://linkedin.com/in/ahmed-hossam-848949354',
+    value: profile.linkedin.replace('https://', ''),
     href: profile.linkedin,
     icon: Linkedin,
   },
   {
     label: 'GitHub',
-    value: 'https://github.com/ahmed-hossam27',
+    value: profile.github.replace('https://', ''),
     href: profile.github,
     icon: Github,
   },
@@ -83,18 +83,46 @@ const CopyButton = ({ value, label }) => {
 }
 
 const Contact = () => (
-  <section id="contact" className="border-b border-border py-24 md:py-32">
-    <div className="mx-auto max-w-[1120px] px-6">
+  <section id="contact" className="relative overflow-hidden border-b border-border py-24 md:py-28">
+    <div
+      className="pointer-events-none absolute left-1/2 top-0 h-[440px] w-[820px] max-w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.13),transparent)]"
+      aria-hidden="true"
+    />
+
+    <div className="relative mx-auto max-w-[1120px] px-6">
       <Reveal>
         <SectionHeader
+          large
           number="06"
           label="Contact"
-          title="Let's work together"
+          title="Let's build something together."
           description="Have a project, an internship or a junior role in mind? Send a message and I'll get back to you."
         />
       </Reveal>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <Reveal>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
+          >
+            <Mail size={16} aria-hidden="true" />
+            Email me
+          </a>
+          <a
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium text-text transition-colors hover:border-accent/50"
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            WhatsApp
+            <span className="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </Reveal>
+
+      <div className="mt-14 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <Reveal>
           <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             Contact details
@@ -106,7 +134,7 @@ const Contact = () => (
               return (
                 <li
                   key={item.label}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4"
+                  className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <span className="inline-flex shrink-0 rounded-lg border border-border bg-surface-2 p-2.5 text-accent">
                     <Icon size={17} aria-hidden="true" />

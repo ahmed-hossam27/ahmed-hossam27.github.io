@@ -2,11 +2,12 @@ import { Database, Layout, Rocket, ShoppingBag, Wrench } from 'lucide-react'
 import { profile } from '../data/profile.js'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
+import SpotlightCard from './SpotlightCard.jsx'
 
 const icons = { Database, Layout, Rocket, ShoppingBag, Wrench }
 
 const Services = () => (
-  <section id="services" className="border-b border-border py-24 md:py-32">
+  <section id="services" className="border-b border-border py-24 md:py-28">
     <div className="mx-auto max-w-[1120px] px-6">
       <Reveal>
         <SectionHeader
@@ -17,24 +18,45 @@ const Services = () => (
         />
       </Reveal>
 
-      <div className="mt-12 flex flex-wrap justify-center gap-4">
+      <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
         {profile.services.map((service, index) => {
           const Icon = icons[service.icon] ?? Layout
+          const isLarge = index === 0
           return (
             <Reveal
               key={service.title}
               delay={index * 0.05}
-              className="h-full w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]"
+              className={`h-full ${
+                isLarge ? 'md:col-span-2 lg:col-span-6 lg:row-span-2' : 'lg:col-span-3'
+              }`}
             >
-              <article className="flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40">
-                <span className="inline-flex w-fit rounded-lg border border-border bg-surface-2 p-2 text-accent">
-                  <Icon size={18} aria-hidden="true" />
+              <SpotlightCard
+                className={`flex h-full flex-col rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 ${
+                  isLarge ? 'p-8 md:p-10' : 'p-6'
+                }`}
+              >
+                <span
+                  className={`inline-flex w-fit rounded-lg border border-border bg-surface-2 text-accent ${
+                    isLarge ? 'p-3' : 'p-2'
+                  }`}
+                >
+                  <Icon size={isLarge ? 24 : 18} aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-base font-semibold leading-snug text-text">
+                <h3
+                  className={`font-semibold leading-snug text-text ${
+                    isLarge ? 'mt-6 text-2xl tracking-tight md:text-3xl' : 'mt-4 text-base'
+                  }`}
+                >
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{service.line}</p>
-              </article>
+                <p
+                  className={`mt-2 leading-relaxed text-muted ${
+                    isLarge ? 'max-w-md text-base' : 'text-sm'
+                  }`}
+                >
+                  {service.line}
+                </p>
+              </SpotlightCard>
             </Reveal>
           )
         })}

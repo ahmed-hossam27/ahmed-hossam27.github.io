@@ -4,6 +4,10 @@ The personal portfolio of Ahmed Hossam, a frontend developer from Cairo, Egypt. 
 
 Live site: https://ahmed-hossam27.github.io/
 
+## Design
+
+The site uses a dark, minimal developer-focused design with a near-black background (`#09090b`), layered surfaces, hairline borders, and a single emerald accent (`#34d399`). Inter handles text and tight display headings; JetBrains Mono is used for section labels, tags, dates, and large numbers. The layout leans on bento grids (About, Skills, Services), a proof strip under the hero, browser-frame mockups for project screenshots, a mouse-follow `SpotlightCard` glow on cards, a faint masked grid and staggered CSS entrance in the hero, and a thin emerald timeline in Journey. All motion is CSS-based and respects `prefers-reduced-motion`.
+
 ## Stack
 
 - **Vite** — dev server and production build
