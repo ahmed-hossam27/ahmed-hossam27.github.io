@@ -43,31 +43,37 @@ export const profile = {
       { label: 'Status', value: 'Open to work' },
     ],
     facts: ['4 deployed projects', 'Route Academy top achiever', 'React + Next.js'],
+    currently: 'Open to internships, junior roles and freelance.',
   },
   skills: [
     {
-      group: 'Languages',
-      icon: 'Code2',
-      items: ['JavaScript (ES6+)', 'TypeScript (fundamentals)', 'HTML5', 'CSS3'],
-    },
-    {
       group: 'Frameworks & Libraries',
       icon: 'Layers',
+      size: 'wide',
       items: ['React.js (Hooks, function components)', 'React Router', 'Next.js'],
+    },
+    {
+      group: 'Languages',
+      icon: 'Code2',
+      size: 'wide',
+      items: ['JavaScript (ES6+)', 'TypeScript (fundamentals)', 'HTML5', 'CSS3'],
     },
     {
       group: 'Styling',
       icon: 'Palette',
+      size: 'small',
       items: ['Tailwind CSS', 'Bootstrap 5'],
     },
     {
       group: 'Integration',
       icon: 'Plug',
+      size: 'small',
       items: ['REST API integration & CRUD', 'Authentication & protected routes'],
     },
     {
       group: 'Tools',
       icon: 'Wrench',
+      size: 'small',
       items: ['Git & GitHub', 'Vercel', 'GitHub Pages'],
     },
   ],
