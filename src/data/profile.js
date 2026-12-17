@@ -25,6 +25,10 @@ export const profile = {
     subtext:
       'Frontend developer from Egypt. I ship full web apps, from UI to API integration to deployment: e-commerce, social and data-driven products.',
     tech: ['React', 'Next.js', 'JavaScript', 'Tailwind CSS'],
+    photoChips: {
+      top: 'React · Next.js',
+      bottom: 'Cairo, Egypt',
+    },
   },
   about: {
     paragraphs: [
@@ -95,6 +99,26 @@ export const profile = {
     },
   ],
   servicesNote: 'Available for freelance projects, internships and junior roles.',
+  proof: [
+    {
+      value: '4',
+      label: 'Deployed projects',
+    },
+    {
+      value: '2',
+      label: 'Certificates',
+      detail: 'Route Academy diploma, Front-End bootcamp',
+    },
+    {
+      value: '96 / 100 / 100 / 100',
+      label: 'Lighthouse on this site',
+      detail: 'Mobile: performance, accessibility, best practices, SEO',
+    },
+    {
+      value: 'React + Next.js',
+      label: 'Main stack',
+    },
+  ],
   meta: {
     title: 'Ahmed Hossam | Frontend Developer (React.js)',
     description:

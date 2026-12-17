@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import ProofStrip from './components/ProofStrip.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
@@ -19,6 +20,7 @@ const App = () => (
     <Navbar />
     <main id="main">
       <Hero />
+      <ProofStrip />
       <About />
       <Skills />
       <Projects />
