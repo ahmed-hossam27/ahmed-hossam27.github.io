@@ -73,6 +73,12 @@
   color: transparent;
 }
 
+.display-hero .text-gradient,
+.display-hero .hero-outline {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
 @media (max-width: 479px) {
   .hero-outline {
     -webkit-text-stroke: 0;
