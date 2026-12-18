@@ -20,7 +20,7 @@ const Hero = () => {
 
       <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1280px] items-center gap-10 px-6 pt-[120px] pb-[140px] lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-6 pt-24 pb-14 md:min-h-[100svh] md:pt-[120px] md:pb-[140px] lg:grid-cols-[1.25fr_0.75fr]">
         <div className="flex flex-col items-start">
           <p
             className="hero-enter inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] leading-snug text-muted sm:text-xs"
