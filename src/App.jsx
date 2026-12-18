@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
-import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import TechMarquee from './components/TechMarquee.jsx'
 import ProofStrip from './components/ProofStrip.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
@@ -10,6 +10,8 @@ import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import CertificateLightbox from './components/CertificateLightbox.jsx'
+import Dock from './components/Dock.jsx'
+import CursorSpotlight from './components/CursorSpotlight.jsx'
 
 const App = () => {
   const [activeCertificate, setActiveCertificate] = useState(null)
@@ -23,9 +25,9 @@ const App = () => {
       >
         Skip to content
       </a>
-      <Navbar />
       <main id="main">
         <Hero />
+        <TechMarquee />
         <ProofStrip />
         <About onOpenCertificate={setActiveCertificate} />
         <Skills />
@@ -35,6 +37,8 @@ const App = () => {
         <Contact />
       </main>
       <Footer />
+      <Dock />
+      <CursorSpotlight />
       {activeCertificate && (
         <CertificateLightbox certificate={activeCertificate} onClose={handleCloseCertificate} />
       )}

@@ -19,17 +19,16 @@ export const profile = {
   },
   status: 'Open to internships, junior roles & freelance',
   hero: {
-    eyebrow: "Hi, I'm Ahmed Hossam",
-    headline: 'I build fast, clean React interfaces.',
-    accentWord: 'React',
-    subtext:
-      'Frontend developer from Egypt. I ship full web apps, from UI to API integration to deployment: e-commerce, social and data-driven products.',
-    tech: ['React', 'Next.js', 'JavaScript', 'Tailwind CSS'],
+    lines: ['Frontend', 'engineer', 'who ships.'],
+    lead: "I'm Ahmed Hossam. I build fast React and Next.js products, from UI to API to deployment. Four live projects, all open on GitHub.",
+    primary: 'View my work',
+    secondary: 'Download CV',
     photoChips: {
-      top: 'React · Next.js',
-      bottom: 'Cairo, Egypt',
+      top: '4 live projects',
+      bottom: 'React · Next.js',
     },
   },
+  marquee: ['React', 'Next.js', 'Tailwind CSS', 'JavaScript', 'REST APIs', 'Git', 'Vercel'],
   about: {
     paragraphs: [
       "I'm a frontend developer trained in the React.js ecosystem through the intensive Route Academy Frontend Development Diploma, and currently in my 4th year of a Computer Science degree at the Faculty of Computers and Information, October 6 University.",
