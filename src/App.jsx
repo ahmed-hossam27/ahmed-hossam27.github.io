@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import Hero from './components/Hero.jsx'
 import TechMarquee from './components/TechMarquee.jsx'
-import ProofStrip from './components/ProofStrip.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
@@ -45,7 +44,6 @@ const App = () => {
       <main id="main">
         <Hero />
         <TechMarquee />
-        <ProofStrip />
         <About onOpenCertificate={setActiveCertificate} />
         <Skills />
         <Projects />

@@ -60,9 +60,12 @@ const Footer = () => (
       </div>
 
       <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
-        <p className="font-mono text-[11px] text-muted">
-          © 2026 Ahmed Hossam. Built with React &amp; Tailwind CSS.
-        </p>
+        <div className="font-mono text-[11px] text-muted">
+          <p>© 2026 Ahmed Hossam. Built with React &amp; Tailwind CSS.</p>
+          <p className="mt-1.5">
+            Lighthouse 100 / 100 / 100 / 100 (mobile, PageSpeed Insights)
+          </p>
+        </div>
         <a
           href={profile.cv}
           download
