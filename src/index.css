@@ -242,6 +242,35 @@ a:focus-visible .brand-icon,
   }
 }
 
+@media (min-width: 768px) {
+  .project-card {
+    position: sticky;
+    top: var(--stack-top, 90px);
+  }
+}
+
+.browser-frame {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.browser-frame img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .browser-frame {
+    transform: perspective(1400px) rotateY(-6deg) rotateX(3deg);
+  }
+
+  .project-card:hover .browser-frame {
+    transform: perspective(1400px) rotateY(0deg) rotateX(0deg);
+  }
+
+  .project-card:hover .browser-frame img {
+    transform: scale(1.03);
+  }
+}
+
 .marquee {
   contain: layout paint;
 }
