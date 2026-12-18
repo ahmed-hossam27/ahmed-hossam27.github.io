@@ -83,7 +83,7 @@ const CopyButton = ({ value, label }) => {
 }
 
 const Contact = () => (
-  <section id="contact" className="relative overflow-hidden border-b border-border py-24 md:py-28">
+  <section id="contact" className="relative overflow-hidden border-b border-border pt-24 pb-36 md:pt-28 md:pb-44">
     <div
       className="pointer-events-none absolute left-1/2 top-0 h-[440px] w-[820px] max-w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.13),transparent)]"
       aria-hidden="true"

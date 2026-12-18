@@ -7,7 +7,6 @@ import {
   Linkedin,
   Mail,
   MessageCircle,
-  Search,
   User,
 } from 'lucide-react'
 import { profile } from '../data/profile.js'
@@ -36,13 +35,13 @@ const Tooltip = ({ id, children }) => (
   <span
     role="tooltip"
     id={id}
-    className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-surface px-2 py-1 font-mono text-[10px] text-text opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+    className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#3a3a46] bg-[#0e0e13] px-2.5 py-1.5 font-mono text-[13px] text-text opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
   >
     {children}
   </span>
 )
 
-const DockItem = ({ item, active }) => {
+const DockItem = ({ item, active, showLabel }) => {
   const Icon = item.icon
   const tooltipId = `dock-tip-${item.key}`
 
@@ -57,11 +56,18 @@ const DockItem = ({ item, active }) => {
         target={item.external ? '_blank' : undefined}
         rel={item.external ? 'noopener noreferrer' : undefined}
         download={item.download || undefined}
-        className={`dock-item relative inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors hover:bg-white/5 hover:text-text sm:h-11 sm:w-11 ${
-          active ? 'text-accent' : 'text-muted'
+        className={`dock-item relative inline-flex h-10 w-10 items-center justify-center rounded-[14px] transition-colors sm:h-12 sm:w-12 ${
+          showLabel ? 'md:w-auto md:gap-1.5 md:px-3' : ''
+        } ${
+          active
+            ? 'bg-accent/15 text-accent'
+            : 'text-[#e4e4e7] hover:bg-white/5 hover:text-white'
         }`}
       >
-        <Icon size={18} aria-hidden="true" />
+        <Icon className="h-5 w-5 shrink-0 sm:h-[22px] sm:w-[22px]" aria-hidden="true" />
+        {showLabel && (
+          <span className="hidden font-mono text-[11px] leading-none md:inline">{item.label}</span>
+        )}
         {active && (
           <span
             className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
@@ -104,7 +110,7 @@ const Dock = () => {
     nav.querySelectorAll('[data-dock]').forEach((item) => {
       const rect = item.getBoundingClientRect()
       const distance = Math.abs(event.clientX - (rect.left + rect.width / 2))
-      const scale = Math.max(1, 1.5 - distance / 150)
+      const scale = Math.max(1, 1.35 - distance / 150)
       item.style.setProperty('--s', scale.toFixed(3))
     })
   }
@@ -116,39 +122,26 @@ const Dock = () => {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center sm:bottom-5 sm:px-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-2 sm:px-4">
       <nav
         ref={navRef}
         aria-label="Dock navigation"
         onPointerMove={handleMove}
         onPointerLeave={resetScale}
-        className="dock-safe pointer-events-auto flex w-full items-center justify-between gap-0.5 border-t border-border bg-surface px-2 pt-1.5 sm:w-auto sm:justify-center sm:gap-1 sm:rounded-2xl sm:border sm:bg-surface/80 sm:px-2 sm:py-2 sm:shadow-[0_10px_40px_rgba(0,0,0,0.55)] sm:backdrop-blur-md"
+        className="dock-panel pointer-events-auto flex items-center justify-center"
       >
-        <ul className="flex items-center gap-0.5 sm:gap-1">
+        <ul className="flex items-center gap-0.5 sm:gap-1.5">
           {sections.map((item) => (
-            <DockItem key={item.key} item={item} active={active === item.id} />
+            <DockItem key={item.key} item={item} active={active === item.id} showLabel />
           ))}
         </ul>
 
-        <span className="mx-0.5 h-6 w-px shrink-0 bg-border sm:mx-1" aria-hidden="true" />
+        <span className="hidden h-6 w-px shrink-0 bg-border sm:block" aria-hidden="true" />
 
-        <ul className="flex items-center gap-0.5 sm:gap-1">
+        <ul className="flex items-center gap-0.5 sm:gap-1.5">
           {actions.map((item) => (
             <DockItem key={item.key} item={item} active={false} />
           ))}
-          <li className="group relative">
-            <button
-              type="button"
-              disabled
-              data-dock
-              aria-label="Search (coming soon)"
-              aria-describedby="dock-tip-search"
-              className="dock-item inline-flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-xl text-muted opacity-40 sm:h-11 sm:w-11"
-            >
-              <Search size={18} aria-hidden="true" />
-            </button>
-            <Tooltip id="dock-tip-search">Search (coming soon)</Tooltip>
-          </li>
         </ul>
       </nav>
     </div>
