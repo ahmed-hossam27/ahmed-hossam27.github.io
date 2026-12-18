@@ -7,9 +7,9 @@ const FOCUSABLE =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 const rows = [
-  { key: 'problem', label: 'THE PROBLEM' },
+  { key: 'problem', label: 'THE GOAL' },
   { key: 'built', label: 'WHAT I BUILT' },
-  { key: 'hardPart', label: 'THE HARD PART' },
+  { key: 'hardPart', label: 'CHALLENGE' },
 ]
 
 const CaseStudyDrawer = ({ project, trigger, onClose }) => {
