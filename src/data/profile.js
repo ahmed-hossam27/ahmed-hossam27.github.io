@@ -115,9 +115,9 @@ export const profile = {
       detail: 'Route Academy diploma, Front-End bootcamp',
     },
     {
-      value: '100 / 100 / 100',
+      value: '100 / 100 / 100 / 100',
       label: 'Lighthouse on this site',
-      detail: 'Mobile: accessibility, best practices, SEO',
+      detail: 'Mobile (PageSpeed Insights): performance, accessibility, best practices, SEO',
     },
     {
       value: 'React + Next.js',
