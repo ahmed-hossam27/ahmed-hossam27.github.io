@@ -19,7 +19,7 @@ const Hero = () => {
 
       <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1120px] items-center gap-10 px-6 pt-[120px] pb-[140px] lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-[1280px] items-center gap-10 px-6 pt-[120px] pb-[140px] lg:grid-cols-[1.25fr_0.75fr]">
         <div className="flex flex-col items-start">
           <p
             className="hero-enter inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] leading-snug text-muted sm:text-xs"
@@ -36,7 +36,7 @@ const Hero = () => {
             {hero.lines.map((line, index) => (
               <span
                 key={line}
-                className={`hero-enter block ${lineClasses[index]}`}
+                className={`hero-enter block md:whitespace-nowrap ${lineClasses[index]}`}
                 style={{ '--hero-delay': `${80 + index * 80}ms` }}
               >
                 {line}
@@ -45,7 +45,7 @@ const Hero = () => {
           </h1>
 
           <p
-            className="hero-enter mt-6 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg"
+            className="hero-enter mt-8 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg"
             style={{ '--hero-delay': '340ms' }}
           >
             {hero.lead}
@@ -74,7 +74,7 @@ const Hero = () => {
         </div>
 
         <div
-          className="hero-rise relative w-full max-w-[360px] justify-self-center lg:max-w-[460px] lg:justify-self-end"
+          className="hero-rise relative w-full max-w-[440px] justify-self-end"
           style={{ '--hero-delay': '380ms' }}
         >
           <div
@@ -85,7 +85,7 @@ const Hero = () => {
             <img
               src={photo.small}
               srcSet={`${photo.small} 600w, ${photo.large} 1200w`}
-              sizes="(min-width: 1024px) 460px, 360px"
+              sizes="(min-width: 768px) 440px, 330px"
               width={photo.width}
               height={photo.height}
               alt={photo.alt}

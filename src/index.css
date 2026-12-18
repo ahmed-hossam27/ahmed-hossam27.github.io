@@ -41,7 +41,7 @@
 }
 
 .display-hero {
-  font-size: clamp(56px, 9.2vw, 148px);
+  font-size: clamp(48px, 7.4vw, 128px);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.05em;
@@ -73,10 +73,14 @@
   color: transparent;
 }
 
-.display-hero .text-gradient,
-.display-hero .hero-outline {
+.display-hero .text-gradient {
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
+}
+
+.display-hero .hero-outline {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 @media (max-width: 479px) {
