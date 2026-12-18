@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Check, ExternalLink, Github } from 'lucide-react'
+import { ArrowUpRight, Check, ExternalLink } from 'lucide-react'
+import { GithubIcon } from './BrandIcons.jsx'
 import { projectFilters, projects } from '../data/projects.js'
 import { profile } from '../data/profile.js'
 import Reveal from './Reveal.jsx'
@@ -67,7 +68,7 @@ const ActionLinks = ({ project }) => (
       aria-label={`${project.title} GitHub repository (opens in new tab)`}
       className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text transition-colors hover:border-accent/50"
     >
-      <Github size={15} aria-hidden="true" />
+      <GithubIcon size={15} />
       GitHub
     </a>
   </div>

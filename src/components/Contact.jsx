@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
+import { Check, Copy, Mail } from 'lucide-react'
 import { profile } from '../data/profile.js'
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons.jsx'
 import ContactForm from './ContactForm.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
@@ -17,20 +18,20 @@ const contactItems = [
     label: 'WhatsApp',
     value: profile.phone,
     href: profile.whatsapp,
-    icon: MessageCircle,
+    icon: WhatsappIcon,
     copy: true,
   },
   {
     label: 'LinkedIn',
     value: profile.linkedin.replace('https://', ''),
     href: profile.linkedin,
-    icon: Linkedin,
+    icon: LinkedinIcon,
   },
   {
     label: 'GitHub',
     value: profile.github.replace('https://', ''),
     href: profile.github,
-    icon: Github,
+    icon: GithubIcon,
   },
 ]
 
@@ -115,7 +116,7 @@ const Contact = () => (
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium text-text transition-colors hover:border-accent/50"
           >
-            <MessageCircle size={16} aria-hidden="true" />
+            <WhatsappIcon size={16} />
             WhatsApp
             <span className="sr-only"> (opens in new tab)</span>
           </a>
@@ -134,9 +135,9 @@ const Contact = () => (
               return (
                 <li
                   key={item.label}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                  className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
-                  <span className="inline-flex shrink-0 rounded-lg border border-border bg-surface-2 p-2.5 text-accent">
+                  <span className="inline-flex shrink-0 rounded-lg border border-border bg-surface-2 p-2.5">
                     <Icon size={17} aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">

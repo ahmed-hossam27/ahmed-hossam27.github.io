@@ -1,15 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  Download,
-  FolderKanban,
-  Github,
-  Home,
-  Linkedin,
-  Mail,
-  MessageCircle,
-  User,
-} from 'lucide-react'
+import { Download, FolderKanban, Home, Mail, User } from 'lucide-react'
 import { profile } from '../data/profile.js'
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons.jsx'
 
 const sections = [
   { key: 'home', id: 'hero', label: 'Home', href: '#top', icon: Home },
@@ -19,14 +11,14 @@ const sections = [
 ]
 
 const actions = [
-  { key: 'github', label: 'GitHub', href: profile.github, icon: Github, external: true },
-  { key: 'linkedin', label: 'LinkedIn', href: profile.linkedin, icon: Linkedin, external: true },
+  { key: 'github', label: 'GitHub', href: profile.github, icon: GithubIcon, external: true },
+  { key: 'linkedin', label: 'LinkedIn', href: profile.linkedin, icon: LinkedinIcon, external: true },
   { key: 'cv', label: 'Download CV', href: profile.cv, icon: Download, download: true },
   {
     key: 'whatsapp',
     label: 'WhatsApp',
     href: profile.whatsapp,
-    icon: MessageCircle,
+    icon: WhatsappIcon,
     external: true,
   },
 ]

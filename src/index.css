@@ -209,6 +209,38 @@
   }
 }
 
+.brand-icon {
+  color: #e4e4e7;
+  transition: color 150ms ease;
+}
+
+a:hover .brand-icon[data-brand='github'],
+a:focus-visible .brand-icon[data-brand='github'],
+.group:hover .brand-icon[data-brand='github'],
+.group:focus-within .brand-icon[data-brand='github'] {
+  color: #ffffff;
+}
+
+a:hover .brand-icon[data-brand='linkedin'],
+a:focus-visible .brand-icon[data-brand='linkedin'],
+.group:hover .brand-icon[data-brand='linkedin'],
+.group:focus-within .brand-icon[data-brand='linkedin'] {
+  color: #0a66c2;
+}
+
+a:hover .brand-icon[data-brand='whatsapp'],
+a:focus-visible .brand-icon[data-brand='whatsapp'],
+.group:hover .brand-icon[data-brand='whatsapp'],
+.group:focus-within .brand-icon[data-brand='whatsapp'] {
+  color: #25d366;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon {
+    transition: none;
+  }
+}
+
 .marquee {
   contain: layout paint;
 }

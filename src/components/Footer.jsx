@@ -1,10 +1,11 @@
-import { Download, Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
+import { Download, Mail } from 'lucide-react'
 import { navLinks, profile } from '../data/profile.js'
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons.jsx'
 
 const socials = [
-  { label: 'GitHub', href: profile.github, icon: Github, external: true },
-  { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin, external: true },
-  { label: 'WhatsApp', href: profile.whatsapp, icon: MessageCircle, external: true },
+  { label: 'GitHub', href: profile.github, icon: GithubIcon, external: true },
+  { label: 'LinkedIn', href: profile.linkedin, icon: LinkedinIcon, external: true },
+  { label: 'WhatsApp', href: profile.whatsapp, icon: WhatsappIcon, external: true },
   { label: 'Email', href: `mailto:${profile.email}`, icon: Mail, external: false },
 ]
 
