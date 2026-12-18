@@ -1,11 +1,4 @@
-const SectionHeader = ({
-  number,
-  label,
-  title,
-  description,
-  large = false,
-  className = '',
-}) => (
+const SectionHeader = ({ number, label, title, description, className = '' }) => (
   <div className={className}>
     <div className="flex items-center gap-4">
       <p className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-accent">
@@ -13,14 +6,12 @@ const SectionHeader = ({
       </p>
       <span className="h-px flex-1 bg-border" aria-hidden="true" />
     </div>
-    <h2
-      className={`mt-4 font-bold tracking-tight text-balance ${
-        large ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl md:text-4xl'
-      }`}
-    >
-      {title}
-    </h2>
-    {description && <p className="mt-4 max-w-2xl text-pretty text-muted">{description}</p>}
+    <h2 className="display-section mt-5 max-w-5xl text-balance text-text">{title}</h2>
+    {description && (
+      <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted md:text-lg">
+        {description}
+      </p>
+    )}
   </div>
 )
 

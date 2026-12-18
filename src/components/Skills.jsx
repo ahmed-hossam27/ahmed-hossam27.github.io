@@ -30,6 +30,12 @@ const Skills = () => (
                     <Icon size={16} aria-hidden="true" />
                   </span>
                   <h3 className="text-sm font-semibold text-text">{group.group}</h3>
+                  <span
+                    aria-hidden="true"
+                    className="ml-auto font-mono text-[11px] tracking-[0.2em] text-white/20"
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                 </div>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (

@@ -22,6 +22,7 @@ const Services = () => (
         {profile.services.map((service, index) => {
           const Icon = icons[service.icon] ?? Layout
           const isLarge = index === 0
+          const number = String(index + 1).padStart(2, '0')
           return (
             <Reveal
               key={service.title}
@@ -32,11 +33,25 @@ const Services = () => (
             >
               <SpotlightCard
                 className={`flex h-full flex-col rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 ${
-                  isLarge ? 'p-8 md:p-10' : 'p-6'
+                  isLarge ? 'relative overflow-hidden p-8 md:p-10' : 'p-6'
                 }`}
               >
+                {isLarge && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.16),transparent)]"
+                  />
+                )}
                 <span
-                  className={`inline-flex w-fit rounded-lg border border-border bg-surface-2 text-accent ${
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-white/20 ${
+                    isLarge ? 'md:right-9 md:top-8 md:text-sm' : ''
+                  }`}
+                >
+                  {number}
+                </span>
+                <span
+                  className={`inline-flex w-fit rounded-lg border border-accent/25 bg-surface-2 text-accent shadow-[0_0_24px_-8px_rgba(52,211,153,0.6)] ${
                     isLarge ? 'p-3' : 'p-2'
                   }`}
                 >
@@ -64,7 +79,7 @@ const Services = () => (
 
       <Reveal>
         <p className="mt-8 flex flex-wrap items-center gap-2.5 font-mono text-xs text-muted">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(52,211,153,0.9)]" aria-hidden="true" />
           {profile.servicesNote}
           <a href="#contact" className="text-accent underline-offset-4 hover:underline">
             Start a conversation

@@ -83,17 +83,22 @@ const CopyButton = ({ value, label }) => {
   )
 }
 
+const meshStyle = {
+  backgroundImage:
+    'radial-gradient(42% 55% at 50% 0%, rgba(52,211,153,0.24), transparent 70%), radial-gradient(32% 46% at 20% 10%, rgba(34,211,238,0.16), transparent 72%), radial-gradient(34% 48% at 82% 6%, rgba(139,92,246,0.22), transparent 72%)',
+}
+
 const Contact = () => (
   <section id="contact" className="relative overflow-hidden border-b border-border pt-24 pb-36 md:pt-28 md:pb-44">
     <div
-      className="pointer-events-none absolute left-1/2 top-0 h-[440px] w-[820px] max-w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.13),transparent)]"
       aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+      style={meshStyle}
     />
 
     <div className="relative mx-auto max-w-[1120px] px-6">
       <Reveal>
         <SectionHeader
-          large
           number="06"
           label="Contact"
           title="Let's build something together."
@@ -102,10 +107,10 @@ const Contact = () => (
       </Reveal>
 
       <Reveal>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background shadow-[0_0_40px_-12px_rgba(52,211,153,0.9)] transition-colors hover:bg-accent/90"
           >
             <Mail size={16} aria-hidden="true" />
             Email me
@@ -114,7 +119,7 @@ const Contact = () => (
             href={profile.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium text-text transition-colors hover:border-accent/50"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/80 px-5 py-3 text-sm font-medium text-text backdrop-blur transition-colors hover:border-accent/50"
           >
             <WhatsappIcon size={16} />
             WhatsApp
@@ -135,7 +140,7 @@ const Contact = () => (
               return (
                 <li
                   key={item.label}
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                  className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors hover:border-accent/30"
                 >
                   <span className="inline-flex shrink-0 rounded-lg border border-border bg-surface-2 p-2.5 text-[#e4e4e7]">
                     <Icon size={17} aria-hidden="true" />

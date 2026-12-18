@@ -5,7 +5,8 @@ import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import SpotlightCard from './SpotlightCard.jsx'
 
-const cardClass = 'flex h-full flex-col rounded-2xl border border-border bg-surface p-6'
+const cardClass =
+  'flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-300 hover:border-accent/30'
 
 const About = ({ onOpenCertificate }) => {
   const { about } = profile

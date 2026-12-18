@@ -1,4 +1,7 @@
 import { profile } from '../data/profile.js'
+import CountUp from './CountUp.jsx'
+
+const isPlainNumber = (value) => /^\d+$/.test(String(value).trim())
 
 const ProofStrip = () => (
   <section aria-label="Key facts" className="border-b border-border bg-background">
@@ -6,7 +9,11 @@ const ProofStrip = () => (
       {profile.proof.map((item) => (
         <div key={item.label} className="bg-background px-5 py-6 sm:px-6 sm:py-8">
           <p className="text-gradient-proof font-mono text-xl font-semibold tracking-tight sm:text-2xl lg:text-[26px]">
-            {item.value}
+            {isPlainNumber(item.value) ? (
+              <CountUp value={item.value} />
+            ) : (
+              item.value
+            )}
           </p>
           <p className="mt-2 text-sm text-muted">{item.label}</p>
           {item.detail && (
