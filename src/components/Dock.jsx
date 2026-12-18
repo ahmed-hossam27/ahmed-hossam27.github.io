@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, FolderKanban, Home, Mail, User } from 'lucide-react'
+import { Download, FolderKanban, Home, Mail, Search, User } from 'lucide-react'
 import { profile } from '../data/profile.js'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons.jsx'
 
@@ -36,43 +36,70 @@ const Tooltip = ({ id, children }) => (
 const DockItem = ({ item, active, showLabel }) => {
   const Icon = item.icon
   const tooltipId = `dock-tip-${item.key}`
+  const baseClass = `dock-item relative inline-flex h-10 w-10 items-center justify-center rounded-[14px] transition-colors sm:h-12 sm:w-12 ${
+    showLabel ? 'md:w-auto md:gap-1.5 md:px-3' : ''
+  } ${
+    active
+      ? 'bg-accent/15 text-accent'
+      : 'text-[#e4e4e7] hover:bg-white/5 hover:text-white'
+  }`
+
+  const content = (
+    <>
+      <Icon className="h-5 w-5 shrink-0 sm:h-[22px] sm:w-[22px]" aria-hidden="true" />
+      {showLabel && (
+        <span className="hidden font-mono text-[11px] leading-none md:inline">{item.label}</span>
+      )}
+      {active && (
+        <span
+          className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
+          aria-hidden="true"
+        />
+      )}
+    </>
+  )
 
   return (
     <li className="group relative">
-      <a
-        href={item.href}
-        data-dock
-        aria-label={item.external ? `${item.label} (opens in new tab)` : item.label}
-        aria-describedby={tooltipId}
-        aria-current={active ? 'true' : undefined}
-        target={item.external ? '_blank' : undefined}
-        rel={item.external ? 'noopener noreferrer' : undefined}
-        download={item.download || undefined}
-        className={`dock-item relative inline-flex h-10 w-10 items-center justify-center rounded-[14px] transition-colors sm:h-12 sm:w-12 ${
-          showLabel ? 'md:w-auto md:gap-1.5 md:px-3' : ''
-        } ${
-          active
-            ? 'bg-accent/15 text-accent'
-            : 'text-[#e4e4e7] hover:bg-white/5 hover:text-white'
-        }`}
-      >
-        <Icon className="h-5 w-5 shrink-0 sm:h-[22px] sm:w-[22px]" aria-hidden="true" />
-        {showLabel && (
-          <span className="hidden font-mono text-[11px] leading-none md:inline">{item.label}</span>
+      {item.onClick ? (
+        <button
+          type="button"
+          onClick={item.onClick}
+          data-dock
+          aria-label={item.label}
+          aria-describedby={tooltipId}
+          className={baseClass}
+        >
+          {content}
+        </button>
+      ) : (
+        <a
+          href={item.href}
+          data-dock
+          aria-label={item.external ? `${item.label} (opens in new tab)` : item.label}
+          aria-describedby={tooltipId}
+          aria-current={active ? 'true' : undefined}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+          download={item.download || undefined}
+          className={baseClass}
+        >
+          {content}
+        </a>
+      )}
+      <Tooltip id={tooltipId}>
+        {item.label}
+        {item.hint && (
+          <kbd className="ml-2 rounded border border-border bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-muted">
+            {item.hint}
+          </kbd>
         )}
-        {active && (
-          <span
-            className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
-            aria-hidden="true"
-          />
-        )}
-      </a>
-      <Tooltip id={tooltipId}>{item.label}</Tooltip>
+      </Tooltip>
     </li>
   )
 }
 
-const Dock = () => {
+const Dock = ({ onOpenSearch }) => {
   const navRef = useRef(null)
   const [active, setActive] = useState('')
 
@@ -113,6 +140,17 @@ const Dock = () => {
       .forEach((item) => item.style.setProperty('--s', '1'))
   }
 
+  const actionItems = [
+    ...actions,
+    {
+      key: 'search',
+      label: 'Search',
+      icon: Search,
+      hint: 'Ctrl K',
+      onClick: onOpenSearch,
+    },
+  ]
+
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-2 sm:px-4">
       <nav
@@ -131,7 +169,7 @@ const Dock = () => {
         <span className="hidden h-6 w-px shrink-0 bg-border sm:block" aria-hidden="true" />
 
         <ul className="flex items-center gap-0.5 sm:gap-1.5">
-          {actions.map((item) => (
+          {actionItems.map((item) => (
             <DockItem key={item.key} item={item} active={false} />
           ))}
         </ul>

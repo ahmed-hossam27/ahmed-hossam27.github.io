@@ -1,5 +1,6 @@
 import { ArrowDown, Download } from 'lucide-react'
 import { profile } from '../data/profile.js'
+import MagneticLink from './MagneticLink.jsx'
 import NetworkBackground from './NetworkBackground.jsx'
 
 const lineClasses = ['', 'text-gradient', 'hero-outline']
@@ -55,13 +56,13 @@ const Hero = () => {
             className="hero-enter mt-8 flex flex-wrap items-center gap-3"
             style={{ '--hero-delay': '400ms' }}
           >
-            <a
+            <MagneticLink
               href="#projects"
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-background shadow-[0_0_32px_-8px_rgba(52,211,153,0.9)] transition-colors hover:bg-accent/90"
             >
               {hero.primary}
               <ArrowDown size={16} aria-hidden="true" />
-            </a>
+            </MagneticLink>
             <a
               href={cv}
               download

@@ -236,6 +236,19 @@ a:focus-visible .brand-icon,
   filter: drop-shadow(0 0 8px var(--brand-glow));
 }
 
+.magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .magnetic {
+    transform: none !important;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-icon {
     transition: none;

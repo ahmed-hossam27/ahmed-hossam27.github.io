@@ -6,7 +6,9 @@ Live site: https://ahmed-hossam27.github.io/
 
 ## Design
 
-The site uses a dark, minimal developer-focused design with a near-black background (`#09090b`), layered surfaces, hairline borders, and a single emerald accent (`#34d399`). Inter handles text and tight display headings; JetBrains Mono is used for section labels, tags, dates, and large numbers. The layout leans on bento grids (About, Skills, Services), a proof strip under the hero, browser-frame mockups for project screenshots, a mouse-follow `SpotlightCard` glow on cards, a faint masked grid and staggered CSS entrance in the hero, and a thin emerald timeline in Journey. All motion is CSS-based and respects `prefers-reduced-motion`.
+The site uses a dark palette (`#07070a` background, layered surfaces, hairline borders) with an emerald, cyan and violet accent trio, Inter display type and JetBrains Mono labels. The hero pairs a live canvas network background with mesh-gradient glows, a status pill, gradient/outline headline and framed portrait, followed by a scrolling tech marquee and a gradient proof strip. A floating glass Dock replaces the navbar, highlights the active section and magnifies icons near the pointer on desktop. Projects stack as sticky cards with 3D browser mockups and open a case-study drawer, while the remaining sections use bento grids with `SpotlightCard` glows, a gradient timeline, a mesh-lit contact block and real brand-colored icons. All motion is CSS-based (plus one canvas) and respects `prefers-reduced-motion`.
+
+**Keyboard shortcut:** `Ctrl+K` / `Cmd+K` (or the Dock's Search button) opens the command palette. Use arrow keys to navigate, `Enter` to run an item, `Shift+Enter` to open a project's live demo, and `Esc` to close.
 
 ## Stack
 
@@ -108,5 +110,6 @@ The site deploys to GitHub Pages through GitHub Actions:
 ## TODOs
 
 - Set `VITE_FORM_ENDPOINT` if you want server-side form delivery instead of the `mailto:` fallback.
+- Review the case-study wording in `src/data/projects.js` (marked with `TODO(ahmed)`).
 - `public/bootcamp-certificate.jpg` is a JPEG kept under a `.jpg` name (the original was supplied as `.webp.jpeg`). Convert it to a real WebP and update the path in `src/data/certificates.js` if you want a smaller asset.
 - Replace the copied portrait and project screenshots if newer ones become available.

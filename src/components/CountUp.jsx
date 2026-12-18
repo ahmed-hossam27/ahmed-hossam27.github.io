@@ -52,8 +52,7 @@ const CountUp = ({ value, duration = 900, className = '' }) => {
 
   return (
     <span ref={ref} className={className}>
-      <span aria-hidden="true">{display}</span>
-      <span className="sr-only">{value}</span>
+      {display}
     </span>
   )
 }

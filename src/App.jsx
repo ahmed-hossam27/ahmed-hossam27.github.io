@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Hero from './components/Hero.jsx'
 import TechMarquee from './components/TechMarquee.jsx'
 import ProofStrip from './components/ProofStrip.jsx'
@@ -12,10 +12,26 @@ import Footer from './components/Footer.jsx'
 import CertificateLightbox from './components/CertificateLightbox.jsx'
 import Dock from './components/Dock.jsx'
 import CursorSpotlight from './components/CursorSpotlight.jsx'
+import CommandPalette from './components/CommandPalette.jsx'
 
 const App = () => {
   const [activeCertificate, setActiveCertificate] = useState(null)
+  const [paletteOpen, setPaletteOpen] = useState(false)
   const handleCloseCertificate = useCallback(() => setActiveCertificate(null), [])
+  const openPalette = useCallback(() => setPaletteOpen(true), [])
+  const closePalette = useCallback(() => setPaletteOpen(false), [])
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPaletteOpen((open) => !open)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   return (
     <div id="top" className="min-h-screen bg-background text-text">
@@ -37,11 +53,12 @@ const App = () => {
         <Contact />
       </main>
       <Footer />
-      <Dock />
+      <Dock onOpenSearch={openPalette} />
       <CursorSpotlight />
       {activeCertificate && (
         <CertificateLightbox certificate={activeCertificate} onClose={handleCloseCertificate} />
       )}
+      {paletteOpen && <CommandPalette onClose={closePalette} />}
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { Check, Copy, Mail } from 'lucide-react'
 import { profile } from '../data/profile.js'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons.jsx'
 import ContactForm from './ContactForm.jsx'
+import MagneticLink from './MagneticLink.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 
@@ -108,13 +109,13 @@ const Contact = () => (
 
       <Reveal>
         <div className="mt-9 flex flex-wrap items-center gap-3">
-          <a
+          <MagneticLink
             href={`mailto:${profile.email}`}
             className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background shadow-[0_0_40px_-12px_rgba(52,211,153,0.9)] transition-colors hover:bg-accent/90"
           >
             <Mail size={16} aria-hidden="true" />
             Email me
-          </a>
+          </MagneticLink>
           <a
             href={profile.whatsapp}
             target="_blank"
