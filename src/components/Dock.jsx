@@ -36,7 +36,7 @@ const Tooltip = ({ id, children }) => (
 const DockItem = ({ item, active, showLabel }) => {
   const Icon = item.icon
   const tooltipId = `dock-tip-${item.key}`
-  const baseClass = `dock-item relative inline-flex h-10 w-10 items-center justify-center rounded-[14px] transition-colors sm:h-12 sm:w-12 ${
+  const baseClass = `dock-item relative inline-flex h-[38px] w-[38px] items-center justify-center rounded-[14px] transition-colors sm:h-12 sm:w-12 ${
     showLabel ? 'md:w-auto md:gap-1.5 md:px-3' : ''
   } ${
     active
@@ -60,7 +60,7 @@ const DockItem = ({ item, active, showLabel }) => {
   )
 
   return (
-    <li className="group relative">
+    <li className={`group relative ${item.mobileHidden ? 'hidden sm:block' : ''}`}>
       {item.onClick ? (
         <button
           type="button"
@@ -147,6 +147,7 @@ const Dock = ({ onOpenSearch }) => {
       label: 'Search',
       icon: Search,
       hint: 'Ctrl K',
+      mobileHidden: true,
       onClick: onOpenSearch,
     },
   ]

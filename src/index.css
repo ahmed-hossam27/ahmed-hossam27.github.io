@@ -192,7 +192,8 @@
 
 .dock-panel {
   gap: 2px;
-  padding: 8px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
   border: 1px solid #3a3a46;
   border-radius: 22px;
   background: rgba(14, 14, 19, 0.92);
@@ -206,6 +207,7 @@
 @media (min-width: 640px) {
   .dock-panel {
     gap: 6px;
+    padding: 8px;
   }
 }
 
