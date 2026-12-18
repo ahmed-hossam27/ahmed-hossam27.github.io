@@ -137,7 +137,7 @@ const Contact = () => (
                   key={item.label}
                   className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
-                  <span className="inline-flex shrink-0 rounded-lg border border-border bg-surface-2 p-2.5">
+                  <span className="inline-flex shrink-0 rounded-lg border border-border bg-surface-2 p-2.5 text-[#e4e4e7]">
                     <Icon size={17} aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">

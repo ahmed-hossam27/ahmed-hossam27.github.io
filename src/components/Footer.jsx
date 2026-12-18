@@ -33,7 +33,7 @@ const Footer = () => (
                         ? `${social.label} (opens in new tab)`
                         : social.label
                     }
-                    className="inline-flex rounded-lg border border-border bg-surface p-2.5 text-muted transition-colors hover:border-accent/50 hover:text-text"
+                    className="inline-flex rounded-lg border border-border bg-surface p-2.5 text-[#e4e4e7] transition-colors hover:border-accent/50 hover:text-white"
                   >
                     <Icon size={16} aria-hidden="true" />
                   </a>
