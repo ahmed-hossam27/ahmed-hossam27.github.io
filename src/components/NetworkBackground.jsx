@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 
 const COLORS = ['52,211,153', '34,211,238', '167,139,250']
 const LINK = 165
+const FRAME_MS = 1000 / 30
+const MOBILE_MAX_NODES = 28
 
 const makeGlow = (color) => {
   const sprite = document.createElement('canvas')
@@ -25,7 +27,7 @@ const NetworkBackground = () => {
     const host = canvas.parentElement
     const ctx = canvas.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const mouse = { x: -999, y: -999, on: false }
     const glow = Object.fromEntries(COLORS.map((color) => [color, makeGlow(color)]))
     let W = 0
@@ -35,16 +37,25 @@ const NetworkBackground = () => {
     let raf = 0
     let visible = true
     let lastFrame = 0
+    let started = false
+    let idleId = 0
+    let useIdle = false
+    let listening = false
 
     const resize = () => {
       const r = host.getBoundingClientRect()
       W = r.width
       H = r.height
-      canvas.width = W * dpr
-      canvas.height = H * dpr
+      const mobile = W < 640
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2)
+      canvas.width = Math.round(W * dpr)
+      canvas.height = Math.round(H * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const density = W < 640 ? 18000 : 10500
-      nodes = Array.from({ length: Math.round((W * H) / density) }, (_, i) => {
+      const density = mobile ? 18000 : 10500
+      const count = mobile
+        ? Math.min(MOBILE_MAX_NODES, Math.max(14, Math.round((W * H) / density)))
+        : Math.round((W * H) / density)
+      nodes = Array.from({ length: count }, (_, i) => {
         const z = 0.4 + Math.random() * 0.9
         return {
           x: Math.random() * W,
@@ -143,7 +154,7 @@ const NetworkBackground = () => {
     }
 
     const loop = (time) => {
-      if (visible && !document.hidden && time - lastFrame > 40) {
+      if (visible && !document.hidden && time - lastFrame >= FRAME_MS) {
         lastFrame = time
         draw()
       }
@@ -162,26 +173,38 @@ const NetworkBackground = () => {
       mouse.x = mouse.y = -999
     }
 
-    let idleId = 0
-    let useIdle = false
-
-    const start = () => {
+    const attachPointer = () => {
+      if (!finePointer || listening) return
+      listening = true
       host.addEventListener('pointermove', move)
       host.addEventListener('pointerleave', leave)
+    }
+
+    const start = () => {
+      if (started) return
+      started = true
+      attachPointer()
+      lastFrame = performance.now()
+      draw()
       raf = requestAnimationFrame(loop)
     }
 
     const schedule = () => {
       if ('requestIdleCallback' in window) {
         useIdle = true
-        idleId = window.requestIdleCallback(start, { timeout: 1500 })
+        idleId = window.requestIdleCallback(start, { timeout: 2000 })
       } else {
-        idleId = setTimeout(start, 400)
+        idleId = window.setTimeout(start, 200)
       }
     }
 
+    const handleResize = () => {
+      resize()
+      if (reduce) draw()
+    }
+
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', handleResize)
     const io = new IntersectionObserver(([en]) => {
       visible = en.isIntersecting
     })
@@ -189,10 +212,10 @@ const NetworkBackground = () => {
 
     if (reduce) {
       draw()
+    } else if (document.readyState === 'complete') {
+      schedule()
     } else {
-      draw()
-      if (document.readyState === 'complete') schedule()
-      else window.addEventListener('load', schedule, { once: true })
+      window.addEventListener('load', schedule, { once: true })
     }
 
     return () => {
@@ -202,10 +225,12 @@ const NetworkBackground = () => {
         else clearTimeout(idleId)
       }
       io.disconnect()
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', handleResize)
       window.removeEventListener('load', schedule)
-      host.removeEventListener('pointermove', move)
-      host.removeEventListener('pointerleave', leave)
+      if (listening) {
+        host.removeEventListener('pointermove', move)
+        host.removeEventListener('pointerleave', leave)
+      }
     }
   }, [])
 

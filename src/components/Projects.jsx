@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, BookOpen, Check, ExternalLink } from 'lucide-react'
 import { GithubIcon } from './BrandIcons.jsx'
 import { projects } from '../data/projects.js'
@@ -6,7 +6,8 @@ import { profile } from '../data/profile.js'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import SpotlightCard from './SpotlightCard.jsx'
-import CaseStudyDrawer from './CaseStudyDrawer.jsx'
+
+const CaseStudyDrawer = lazy(() => import('./CaseStudyDrawer.jsx'))
 
 const displayUrl = (live) => {
   try {
@@ -218,11 +219,13 @@ const Projects = () => {
       </div>
 
       {caseStudy && (
-        <CaseStudyDrawer
-          project={caseStudy.project}
-          trigger={caseStudy.trigger}
-          onClose={closeCaseStudy}
-        />
+        <Suspense fallback={null}>
+          <CaseStudyDrawer
+            project={caseStudy.project}
+            trigger={caseStudy.trigger}
+            onClose={closeCaseStudy}
+          />
+        </Suspense>
       )}
     </section>
   )

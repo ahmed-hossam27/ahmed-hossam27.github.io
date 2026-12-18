@@ -22,6 +22,7 @@ const CursorSpotlight = () => {
     }
 
     const move = (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return
       x = event.clientX
       y = event.clientY
       if (!raf) raf = requestAnimationFrame(apply)

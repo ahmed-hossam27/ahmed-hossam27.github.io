@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import Hero from './components/Hero.jsx'
 import TechMarquee from './components/TechMarquee.jsx'
 import ProofStrip from './components/ProofStrip.jsx'
@@ -9,10 +9,11 @@ import Journey from './components/Journey.jsx'
 import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
-import CertificateLightbox from './components/CertificateLightbox.jsx'
 import Dock from './components/Dock.jsx'
 import CursorSpotlight from './components/CursorSpotlight.jsx'
-import CommandPalette from './components/CommandPalette.jsx'
+
+const CertificateLightbox = lazy(() => import('./components/CertificateLightbox.jsx'))
+const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'))
 
 const App = () => {
   const [activeCertificate, setActiveCertificate] = useState(null)
@@ -56,9 +57,18 @@ const App = () => {
       <Dock onOpenSearch={openPalette} />
       <CursorSpotlight />
       {activeCertificate && (
-        <CertificateLightbox certificate={activeCertificate} onClose={handleCloseCertificate} />
+        <Suspense fallback={null}>
+          <CertificateLightbox
+            certificate={activeCertificate}
+            onClose={handleCloseCertificate}
+          />
+        </Suspense>
       )}
-      {paletteOpen && <CommandPalette onClose={closePalette} />}
+      {paletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette onClose={closePalette} />
+        </Suspense>
+      )}
     </div>
   )
 }
