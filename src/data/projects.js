@@ -17,11 +17,11 @@ export const projects = [
     // TODO(ahmed): review wording
     caseStudy: {
       problem:
-        'Shoppers need one storefront that covers the full journey: creating an account, finding products across brands and categories, and checking out with an address and payment method.',
+        'Build a complete storefront that covers the whole shopping journey, from creating an account to order history, on top of a real REST API.',
       built:
         'A Next.js storefront with protected auth flows, searchable product and brand catalogues, a cart with live totals and stock limits, wishlists, coupons, checkout with saved or manual addresses and cash or online payment, and order history.',
       hardPart:
-        'Keeping the data layer dependable: an API layer with retries on 5xx errors and cached catalogue fetches, plus image fallbacks, alongside debounced cart quantity updates that respect stock limits.',
+        'Making the API layer dependable: retries on 5xx errors, cached catalogue fetches and image fallbacks, plus debounced cart quantity updates that respect stock limits.',
     },
     tech: ['Next.js', 'React', 'Tailwind CSS', 'REST API'],
     image: '/projects/shop-mart.webp',
@@ -48,11 +48,11 @@ export const projects = [
     // TODO(ahmed): review wording
     caseStudy: {
       problem:
-        'A social feed needs real accounts, reliable post and comment management, and a browsing experience that holds up while loading more content.',
+        'Build a social app with real accounts, posts and comments, an infinite feed and image uploads, on top of the Route Posts API.',
       built:
         'A React app with token-based sessions and protected routes, full post and comment CRUD against the Route Posts API, infinite scrolling, image uploads compressed on a canvas, and a share-post preview.',
       hardPart:
-        'Tracking down production bugs across navigation state and scroll position, and fixing duplicate uploads while keeping the CRUD flows and infinite feed working.',
+        'Working against a real API: reading its actual responses in the Network tab to match the schema, then fixing production bugs such as a navbar dropdown that logged users out, lost feed scroll position after navigation, and profile photo uploads that created duplicate posts.',
     },
     tech: ['React', 'Tailwind CSS', 'React Router', 'REST API'],
     image: '/projects/pulse.webp',
@@ -79,11 +79,11 @@ export const projects = [
     // TODO(ahmed): review wording
     caseStudy: {
       problem:
-        'Planning a trip means checking several sources for holidays, events, weather, exchange rates and sunrise or sunset times instead of having them in one place.',
+        'Bring everything a trip needs (holidays, events, weather, exchange rates, sunrise and sunset times) into one app using public APIs.',
       built:
-        'A travel-planning single-page app that combines third-party APIs for public holidays, long weekends and events with filters, weather, a currency converter and sunrise/sunset times, plus a "My Plans" list for saving trips.',
+        'A travel-planning single-page app that combines third-party APIs for public holidays, long weekends and events with filters, weather, a currency converter and sunrise/sunset times, plus a "My Plans" list for saving trips. It grew out of an earlier vanilla-JS OOP version with class-based views and history.pushState routing.',
       hardPart:
-        'Combining several third-party APIs into one React app, and an earlier vanilla-JS OOP version that used class-based views with history.pushState routing.',
+        'Working with public APIs that do not always cooperate: debugging persistent CORS issues and removing a Country Information card that could not be made reliable, instead of shipping it broken.',
     },
     tech: ['React', 'JavaScript', 'REST APIs', 'GitHub Pages'],
     image: '/projects/wanderlust.webp',
@@ -109,11 +109,12 @@ export const projects = [
     // TODO(ahmed): review wording
     caseStudy: {
       problem:
-        'A photography blog needs a clear way to browse posts, narrow them down and move through the collection across several pages.',
+        'Build a multi-page photography blog with routing, search, category filtering and pagination, using local JSON data instead of a backend.',
       built:
         'A multi-page React app with home, blog, post-details and custom 404 routes, plus search, category filtering, pagination and a grid/list toggle built from reusable Tailwind components over local JSON data.',
+      // TODO(ahmed): replace this with the real challenge if it was something else
       hardPart:
-        'Making search, category filtering, pagination and the grid/list toggle work together across the routed pages while keeping the components reusable and the content in local JSON.',
+        'Keeping search, category filters, pagination and the grid/list toggle consistent across the routed pages, with reusable Tailwind components.',
     },
     tech: ['React', 'React Router', 'Tailwind CSS'],
     image: '/projects/adasa.webp',
