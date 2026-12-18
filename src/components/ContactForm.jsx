@@ -44,6 +44,7 @@ const ContactForm = () => {
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const [gotcha, setGotcha] = useState('')
   const endpoint = (import.meta.env.VITE_FORM_ENDPOINT ?? '').trim()
 
   const composed = useMemo(() => {
@@ -86,6 +87,15 @@ const ContactForm = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+
+    if (gotcha.trim()) {
+      setStatus('success')
+      setValues(initialValues)
+      setErrors({})
+      setGotcha('')
+      return
+    }
+
     const nextErrors = validate(values)
     setErrors(nextErrors)
 
@@ -111,6 +121,7 @@ const ContactForm = () => {
           email: values.email.trim(),
           subject: values.subject,
           message: values.message.trim(),
+          _gotcha: gotcha,
         }),
       })
       if (!response.ok) throw new Error('Request failed')
@@ -127,6 +138,16 @@ const ContactForm = () => {
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 md:p-8">
       <form onSubmit={handleSubmit} noValidate aria-label="Contact form">
+        <input
+          type="text"
+          name="_gotcha"
+          value={gotcha}
+          onChange={(event) => setGotcha(event.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
