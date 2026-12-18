@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { ExternalLink, X } from 'lucide-react'
+import { Check, ExternalLink, X } from 'lucide-react'
 import { GithubIcon } from './BrandIcons.jsx'
 
 const FOCUSABLE =
@@ -107,6 +107,21 @@ const CaseStudyDrawer = ({ project, trigger, onClose }) => {
               </p>
             </section>
           ))}
+
+          <section>
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">FEATURES</h3>
+            <ul className="mt-3 space-y-2">
+              {project.features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex gap-2.5 text-sm leading-relaxed text-muted sm:text-[15px]"
+                >
+                  <Check size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section>
             <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">STACK</h3>

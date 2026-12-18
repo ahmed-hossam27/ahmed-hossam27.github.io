@@ -76,8 +76,13 @@ const ProjectCard = ({ project, index, onOpenCase }) => {
           </p>
 
           <ul className="mt-5 space-y-2.5">
-            {features.map((feature) => (
-              <li key={feature} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+            {features.map((feature, featureIndex) => (
+              <li
+                key={feature}
+                className={`${
+                  featureIndex > 2 ? 'hidden md:flex' : 'flex'
+                } gap-2.5 text-sm leading-relaxed text-muted`}
+              >
                 <Check size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                 <span>{feature}</span>
               </li>
@@ -128,7 +133,7 @@ const ProjectCard = ({ project, index, onOpenCase }) => {
           </div>
         </div>
 
-        <div className="relative min-w-0">
+        <div className="relative order-first min-w-0 md:order-none">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-8 rounded-[40px] blur-3xl"
