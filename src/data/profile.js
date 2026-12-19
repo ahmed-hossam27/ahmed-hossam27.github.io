@@ -7,7 +7,7 @@ export const profile = {
   phone: '+20 120 411 6650',
   phoneHref: 'tel:+201204116650',
   whatsapp: 'https://wa.me/201204116650',
-  linkedin: 'https://linkedin.com/in/ahmed-hossam-848949354',
+  linkedin: 'https://www.linkedin.com/in/ahmedhossam27',
   github: 'https://github.com/ahmed-hossam27',
   cv: '/Ahmed-Hossam-CV.pdf',
   photo: {
